@@ -37,7 +37,7 @@
       (D.cv ? `<a class="act" href="${esc(D.cv)}" target="_blank" rel="noopener">Open CV (PDF)</a>` : "");
 
     // a half-width board left alone in its row spans the full width
-    const sizes = visible.map((s) => (s.coverLayout === "stack" ? "f" : "h"));
+    const sizes = visible.map((s) => (s.coverLayout === "stack" || s.wide ? "f" : "h"));
     let run = 0;
     sizes.forEach((sz, i) => {
       if (sz === "h") run++;

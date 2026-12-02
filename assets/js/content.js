@@ -29,6 +29,24 @@
   const shoreConcept = img(SHORE + "01-concept-board.webp", 1131, 1600, "Concept board: Ephemeral Beauty", "Concept board titled Ephemeral Beauty: layered sand textures, teal sea-foam shapes, an open shell holding a pearl, a striped nautilus shell and a teal watercolour flower with gold stamens");
   const shoreColour = img(SHORE + "07-colour-board.webp", 1131, 1600, "Colour board: seven Pantone shades", "Colour board over an illustration of waves on a sandy beach with shells and a starfish: seven swatches labelled P 123-5C, P 123-13C, P 133-3C, P 13-7C, P 118-12C, P 1-9C and P 64-11C, from grey-blue, deep teal and seafoam to sand, sky blue, ivory and coral");
   const shoreMaterial = img(SHORE + "08-material-board.webp", 1131, 1600, "Material board: organza, crystals, glass, shells, pearls, rice paper", "Material board over a beach scene titled Echoes of the Shore: blue organza, blue crystals, sea-green glass pebbles, shells, pearls and translucent rice paper, each labelled");
+  const shoreFlats = [
+    img(SHORE + "14-flat-1.webp", 1131, 1600, "Flat 1: tiered bubble skirt", "Photoshop flat, front and back: aqua bandeau and sleeves over a sheer skirt with puffed bubble tiers"),
+    img(SHORE + "15-flat-2.webp", 1131, 1600, "Flat 2: pearl-drop bodice and mermaid skirt", "Photoshop flat, front and back: navy strapless bodice hung with pearl drops, long gloves and a pale blue mermaid skirt"),
+    img(SHORE + "16-flat-3.webp", 1600, 1131, "Flat 3: pearl bodice and ruffled flares", "Photoshop flat, front and back: strapless navy bodice with pearl strands and wide flared trousers with wave-like ruffled tiers"),
+    img(SHORE + "17-flat-4.webp", 1131, 1600, "Flat 4: shell-pleated halter gown", "Photoshop flat, front and back: seafoam halter gown with a shell-pleated bodice and a long blue drape over the shoulders"),
+  ];
+  const shoreClo = [
+    img(SHORE + "18-clo-look-01.webp", 900, 900, "Look 1: Shell-collar gown", "CLO 3D render, look 1: Ivory gown with a tall shell-shaped collar, sweetheart bodice, asymmetric draped overskirt and pearl-strand arm bands"),
+    img(SHORE + "19-clo-look-02.webp", 900, 900, "Look 2: Fan-sleeve column", "CLO 3D render, look 2: White column dress with a ridged one-shoulder strap and two large curved fan sleeves"),
+    img(SHORE + "20-clo-look-03.webp", 900, 900, "Look 3: Bubble mini with sheer train", "CLO 3D render, look 3: One-shoulder ridged strap, white bubble mini skirt and a sheer sand-coloured overlay that spreads into a train"),
+    img(SHORE + "21-clo-look-04.webp", 900, 900, "Look 4: Bubble-tier skirt", "CLO 3D render, look 4: Puffed bandeau top and a sheer skirt with puffed bubble tiers at the hip, knee and hem"),
+    img(SHORE + "22-clo-look-05.webp", 900, 900, "Look 5: Off-shoulder dress with lace train", "CLO 3D render, look 5: Off-shoulder white dress with a ridged neckline band, short skirt and a sheer lace train"),
+    img(SHORE + "23-clo-look-06.webp", 900, 900, "Look 6: Peplum mini with veil", "CLO 3D render, look 6: Strapless white peplum mini with soft puffed sleeves, a long veil and a sheer lace train"),
+    img(SHORE + "24-clo-look-07.webp", 900, 900, "Look 7: Halter gown with drape", "CLO 3D render, look 7: White halter gown with a strappy neckline and cut-out, wrapped in a sand-coloured draped stole"),
+    img(SHORE + "25-clo-look-08.webp", 900, 900, "Look 8: Peplum and mermaid skirt", "CLO 3D render, look 8: Halter top with a sculpted white peplum, opera gloves and a sand-coloured mermaid skirt"),
+    img(SHORE + "26-clo-look-09.webp", 900, 900, "Look 9: Ruffle-tier column", "CLO 3D render, look 9: Halter neckline, sand-coloured column dress with a white waistband and an asymmetric ruffle tier ending in a train"),
+    img(SHORE + "27-clo-look-10.webp", 900, 900, "Look 10: High-low dress", "CLO 3D render, look 10: Strapless white high-low dress with grey ruffle details down the bodice"),
+  ];
   const serpentBoard = img(SERPENT + "serpent-0-mood-board.webp", 861, 1218, "Serpentine Elegance mood board",
     "Serpentine Elegance mood board: snake references, inspiration sketches, a palette of emerald, onyx, gold, pearl and magenta, materials and design direction");
 
@@ -56,7 +74,7 @@
         title: "Portfolio development",
         summary: "Echoes of the Shore, bridal collection",
         intro: "Collections taken from the first mood board to finished looks.",
-        cover: [SHORE + "00-theme-board.webp", SHORE + "05-mood-board.webp", SHORE + "10-sketch-2.webp", BRIDAL + "02-haldi-look.webp"],
+        cover: [SHORE + "00-theme-board.webp", SHORE + "10-sketch-2.webp", SHORE + "17-flat-4.webp", SHORE + "18-clo-look-01.webp"],
         projects: [
           {
             title: "Echoes of the Shore",
@@ -99,6 +117,18 @@
             ],
           },
           {
+            title: "Echoes of the Shore: flats",
+            note: "Coloured flats in Adobe Photoshop, front and back",
+            text: "Four looks worked up in colour: bubble tiers, pearl drops and strands, wave-like ruffles and a shell-pleated bodice, in the collection's blues and seafoam.",
+            images: shoreFlats,
+          },
+          {
+            title: "Echoes of the Shore: final looks in CLO 3D",
+            note: "Ten looks built, fitted and draped in CLO 3D",
+            text: "The sketches made real on the avatar: the shell collar, fan sleeves, ridged straps, bubble tiers, sheer trains and sand-coloured drapes, in white, ivory and sand.",
+            images: shoreClo,
+          },
+          {
             title: "Bridal collection",
             note: "Student brief for Anita Dongre, drawn in Adobe Illustrator",
             text: "A collection for the wedding week. One mood board sets the mood (crystal, vintage embroidery, shimmer, royalty), then each look is drawn for an event, from the haldi to the mehendi.",
@@ -116,7 +146,7 @@
         slug: "photoshop",
         code: "Ps",
         title: "Photoshop work",
-        summary: "Phulkari-inspired renders",
+        summary: "Phulkari renders, Echoes of the Shore flats",
         intro: "Garments rendered in Adobe Photoshop.",
         cover: [PHULKARI + "01-pink-draped-dress.webp", PHULKARI + "02-ombre-ruffle-gown.webp", PHULKARI + "05-red-drape-sleeve-dress.webp"],
         projects: [
@@ -132,17 +162,29 @@
               img(PHULKARI + "05-red-drape-sleeve-dress.webp", 1152, 1490, "Red drape-sleeve dress", "Red dress with long draped sleeves, phulkari stars and a tasselled tie, front and back"),
             ],
           },
+          {
+            title: "Echoes of the Shore: flats",
+            note: "Coloured flats, front and back",
+            text: "Four looks from the Echoes of the Shore collection, worked up in colour in Photoshop.",
+            images: shoreFlats,
+          },
         ],
       },
       {
         slug: "clo-3d",
         code: "3D",
         title: "CLO 3D",
-        summary: "Global Desi, two looks",
+        summary: "Echoes of the Shore, Global Desi",
         intro: "Garments built, fitted and draped on an avatar in CLO 3D.",
-        coverLayout: "stack",
-        cover: ["clo-3d/global-desi-look-1.webp", "clo-3d/global-desi-look-2.webp"],
+        wide: true,
+        cover: [SHORE + "18-clo-look-01.webp", SHORE + "19-clo-look-02.webp", SHORE + "20-clo-look-03.webp", SHORE + "21-clo-look-04.webp", SHORE + "23-clo-look-06.webp"],
         projects: [
+          {
+            title: "Echoes of the Shore",
+            note: "Ten final looks, from the Portfolio development collection",
+            text: "The collection's final looks built on the avatar: shell collars, fan sleeves, ridged straps, bubble tiers, sheer trains and sand-coloured drapes.",
+            images: shoreClo,
+          },
           {
             title: "Global Desi",
             note: "Built in CLO 3D",
