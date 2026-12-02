@@ -2,8 +2,7 @@
 
 Portfolio website. It is a plain static site (HTML, CSS and a little JavaScript) with no build step.
 
-- `index.html`: home page (cover, about, one artboard per section, contact)
-- `work.html?c=<section>`: a section's full page, with a full-screen image viewer
+- `index.html`: the whole site. The home page shows the cover, about, one artboard per section and contact; `index.html#jewellery` (and so on) shows a section's full page, with a full-screen image viewer
 - `assets/js/content.js`: **all the text and images**. This is the only file to edit when adding work.
 - `assets/css/style.css`, `assets/js/main.js`: layout and behaviour
 - `concepts/`: the three design directions that were compared before choosing this one (C, "Artboard")

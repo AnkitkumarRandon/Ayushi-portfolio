@@ -9,26 +9,23 @@
   const visible = S.sections.filter((s) => allImages(s).length > 0);
   const bySrc = new Map();
   S.sections.forEach((s) => allImages(s).forEach((im) => bySrc.set(im.src, im)));
-  const sectionUrl = (s) => `work.html?c=${encodeURIComponent(s.slug)}`;
+  const sectionUrl = (s) => "#" + s.slug;
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-  /* ---------- rail: one button per section ---------- */
-  function renderRail(current) {
-    const rail = $("#rail");
-    if (!rail) return;
-    rail.innerHTML = visible
-      .map((s) => `<a href="${sectionUrl(s)}"${s === current ? ' aria-current="page"' : ""}>${esc(s.code)}<span class="tip">${esc(s.title)}</span></a>`)
-      .join("");
-  }
+  const homeTitle = document.title;
 
   const imgTag = (im, extra = "") =>
     `<img src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"${extra}>`;
 
-  /* ---------- home ---------- */
-  function renderHome() {
-    renderRail(null);
+  /* ---------- rail: one button per section ---------- */
+  function renderRail(current) {
+    $("#rail").innerHTML = visible
+      .map((s) => `<a href="${sectionUrl(s)}"${s === current ? ' aria-current="page"' : ""}>${esc(s.code)}<span class="tip">${esc(s.title)}</span></a>`)
+      .join("");
+  }
 
-    // properties panel: only the fields that are filled in
+  /* ---------- home (built once) ---------- */
+  function renderHome() {
+    // about panel: only the fields that are filled in
     const rows = [["Role", D.role], ["Studied", D.studied], ["Based in", D.basedIn], ["Tools", D.tools], ["Open to", D.openTo]]
       .filter(([, v]) => v)
       .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
@@ -37,9 +34,9 @@
       `<h2>About</h2>` +
       (D.bio ? `<p class="bio">${esc(D.bio)}</p>` : "") +
       `<dl>${rows}</dl>` +
-      (D.cv ? `<a class="act" href="${esc(D.cv)}" download>Download CV (PDF)</a>` : "");
+      (D.cv ? `<a class="act" href="${esc(D.cv)}" target="_blank" rel="noopener">Open CV (PDF)</a>` : "");
 
-    // section artboards; a half-width board left alone in its row spans the full width
+    // a half-width board left alone in its row spans the full width
     const sizes = visible.map((s) => (s.coverLayout === "stack" ? "f" : "h"));
     let run = 0;
     sizes.forEach((sz, i) => {
@@ -61,18 +58,13 @@
           const h = `min(${maxH}px, calc((100cqw - ${(imgs.length - 1) * 0.75}rem) / ${sum.toFixed(3)}))`;
           art = `<div class="art">${imgs.map((im) => imgTag(im, ` style="height:${h}"`)).join("")}</div>`;
         }
-        const count = allImages(s).length;
         return `<div class="ab ${sizes[i]}"><span class="label">${i + 2}&nbsp; ${esc(s.title)}</span>
           <a class="sheet card" href="${sectionUrl(s)}">${art}<h3>${esc(s.title)}</h3>
-          <div class="meta"><span>${esc(s.summary)}</span><span>${plural(count, "image")}</span></div></a></div>`;
+          <div class="meta"><span>${esc(s.summary)}</span><span>${plural(allImages(s).length, "image")}</span></div></a></div>`;
       })
       .join("");
 
     $("#contact-label").innerHTML = `${visible.length + 2}&nbsp; Contact`;
-    renderContact();
-  }
-
-  function renderContact() {
     const links = [["Instagram", D.instagram], ["LinkedIn", D.linkedin], ["Behance", D.behance]].filter(([, v]) => v);
     $("#contact-main").innerHTML =
       `<h2>Let's work together</h2>` +
@@ -84,27 +76,17 @@
       `<small>© ${new Date().getFullYear()} ${esc(D.name)}</small>`;
   }
 
-  /* ---------- section page ---------- */
-  function renderSection() {
-    const slug = new URLSearchParams(location.search).get("c");
-    const sec = S.sections.find((s) => s.slug === slug);
-    const main = $("#page");
-    renderRail(sec);
+  /* ---------- section view ---------- */
+  let viewerImages = [];
 
-    if (!sec) {
-      document.title = `Page not found, ${D.name}`;
-      main.innerHTML = `<section class="ab page-head"><span class="label">Not found</span><div class="sheet">
-        <h1>No artboard here</h1><p>This link doesn't match any section of the portfolio.</p></div></section>
-        <a class="sheet next" href="index.html#work"><span>Go to</span><b>All artboards</b></a>`;
-      return;
-    }
-
+  function renderSection(sec) {
     document.title = `${sec.title}, ${D.name}`;
     $("#file-where").textContent = `/ ${sec.title}`;
     const images = allImages(sec);
+    viewerImages = images;
 
     let html = `<section class="ab page-head"><span class="label">${esc(sec.code)}&nbsp; ${esc(sec.title)}</span><div class="sheet">
-      <a class="crumb" href="index.html#work">All artboards</a>
+      <a class="crumb" href="#work">All artboards</a>
       <h1>${esc(sec.title)}</h1><p>${esc(sec.intro)}</p></div></section>`;
 
     if (!images.length) {
@@ -128,27 +110,44 @@
     if (next && next !== sec) {
       html += `<a class="sheet next" href="${sectionUrl(next)}"><span>Next artboard</span><b>${esc(next.title)}</b></a>`;
     }
-    main.innerHTML = html;
-    setupViewer(images);
+    $("#page").innerHTML = html;
+  }
+
+  /* ---------- routing on the # part of the address ---------- */
+  function route() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const sec = S.sections.find((s) => s.slug === hash);
+    $("#home").hidden = !!sec;
+    $("#page").hidden = !sec;
+    renderRail(sec || null);
+    if (sec) {
+      renderSection(sec);
+      window.scrollTo(0, 0);
+      return;
+    }
+    document.title = homeTitle;
+    $("#file-where").textContent = "@ 100% (RGB/Preview)";
+    const target = hash && document.getElementById(hash);
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
   }
 
   /* ---------- full-screen viewer ---------- */
-  function setupViewer(images) {
+  function setupViewer() {
     const dlg = $("#viewer");
-    if (!dlg || !images.length) return;
     const imgEl = $("img", dlg);
     let i = 0;
-
     const show = (n) => {
-      i = (n + images.length) % images.length;
-      const im = images[i];
+      const list = viewerImages;
+      i = (n + list.length) % list.length;
+      const im = list[i];
       imgEl.src = im.src;
       imgEl.alt = im.alt;
       imgEl.width = im.w;
       imgEl.height = im.h;
       $(".cap b", dlg).textContent = im.caption;
-      $(".cap span", dlg).textContent = `${i + 1} of ${images.length}`;
-      [1, -1].forEach((d) => { const pre = new Image(); pre.src = images[(i + d + images.length) % images.length].src; });
+      $(".cap span", dlg).textContent = `${i + 1} of ${list.length}`;
+      [1, -1].forEach((d) => { const pre = new Image(); pre.src = list[(i + d + list.length) % list.length].src; });
     };
 
     $("#page").addEventListener("click", (e) => {
@@ -164,7 +163,6 @@
       if (e.key === "ArrowLeft") show(i - 1);
       if (e.key === "ArrowRight") show(i + 1);
     });
-    // swipe on touch screens
     let x0 = null;
     dlg.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
     dlg.addEventListener("pointerup", (e) => {
@@ -175,6 +173,10 @@
     });
   }
 
-  if ($("#grid")) renderHome();
-  if ($("#page")) renderSection();
+  renderHome();
+  setupViewer();
+  route();
+  // the name's selection animation plays once, not each time Home is shown again
+  setTimeout(() => $("#home").classList.add("seen"), 2500);
+  window.addEventListener("hashchange", route);
 })();

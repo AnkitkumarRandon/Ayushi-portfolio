@@ -81,6 +81,8 @@ a { color: inherit; }
   .sel::before, .sel i, .sel .dim { opacity: 0; animation: select .01s 1.1s forwards; }
   .sel h1 { clip-path: inset(0 100% 0 0); animation: type 1s .1s steps(12) forwards; }
 }
+.seen .sel::before, .seen .sel i, .seen .sel .dim { animation: none; opacity: 1; }
+.seen .sel h1 { animation: none; clip-path: none; }
 @keyframes select { to { opacity: 1; } }
 @keyframes type { to { clip-path: inset(0 0 0 0); } }
 
