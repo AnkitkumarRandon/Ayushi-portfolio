@@ -56,7 +56,7 @@
         title: "Portfolio development",
         summary: "Echoes of the Shore, bridal collection",
         intro: "Collections taken from the first mood board to finished looks.",
-        cover: [SHORE + "00-theme-board.webp", SHORE + "05-mood-board.webp", BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp"],
+        cover: [SHORE + "00-theme-board.webp", SHORE + "05-mood-board.webp", SHORE + "10-sketch-2.webp", BRIDAL + "02-haldi-look.webp"],
         projects: [
           {
             title: "Echoes of the Shore",
@@ -84,6 +84,18 @@
               shoreBoard,
               shoreColour,
               shoreMaterial,
+            ],
+          },
+          {
+            title: "Echoes of the Shore: design sketches",
+            note: "Five looks, drawn by hand in pencil",
+            text: "The collection's first looks: shell-like sculpted shoulders and fans, ridged and pleated drapes for waves, bubble hems and tiers for sea foam, and strands of beads and pearls.",
+            images: [
+              img(SHORE + "09-sketch-1.webp", 700, 1595, "Sketch, look 1", "Pencil sketch: one-shoulder look with a sculpted, ridged shoulder wave, a corseted bodice, a short bubble skirt hung with strands of beads, and a sheer floor-length overlay"),
+              img(SHORE + "10-sketch-2.webp", 890, 1595, "Sketch, look 2", "Pencil sketch: off-shoulder gown with a large shell-like collar, a boned bodice, draped and ruched folds at the hip and a long pleated skirt"),
+              img(SHORE + "11-sketch-3.webp", 827, 1468, "Sketch, look 3", "Pencil sketch: column dress with an asymmetric neckline and two large fan-pleated, shell-shaped sculptures across the shoulder and hip"),
+              img(SHORE + "12-sketch-4.webp", 738, 1530, "Sketch, look 4", "Pencil sketch: strapless mermaid gown with a textured bodice, ruffled sleeve puffs, a short peplum with rolled edges and a sheer veil"),
+              img(SHORE + "13-sketch-5.webp", 870, 1465, "Sketch, look 5", "Pencil sketch: strapless gathered top with a belt and wide trousers with puffed, bubble-shaped tiers at the knee and hem"),
             ],
           },
           {
