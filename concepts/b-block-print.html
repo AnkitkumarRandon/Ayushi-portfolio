@@ -83,6 +83,9 @@ a { color: inherit; }
 .t-i { background: var(--indigo-soft); color: var(--indigo); }
 .t-m { background: var(--madder-soft); color: var(--madder); }
 .t-h { background: var(--haldi-soft); color: var(--indigo); }
+.thumbs.jw { grid-template-columns: .474fr .704fr .711fr; align-items: start; }
+.thumbs.jw span, .thumbs.jw span:first-child { grid-column: auto; aspect-ratio: auto; display: block; }
+.thumbs.jw img { width: 100%; height: auto; display: block; box-shadow: 0 0 0 1px var(--indigo-soft); }
 .thumbs .rep { background-color: var(--indigo); background-size: 46px 46px; }
 
 /* feature: motif to mockup */
@@ -171,8 +174,8 @@ a { color: inherit; }
         <div class="thumbs"><span class="t-m"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:78%"><use href="art.svg#board"/></svg></span><span class="t-i"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:80%"><use href="art.svg#board"/></svg></span><span class="t-h"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:80%"><use href="art.svg#board"/></svg></span></div>
       </a></li>
       <li><a href="#">
-        <div><h3>Jewellery artwork</h3><p>Necklaces, jhumkas and sets drawn in Illustrator.</p><span class="count">4 pieces</span></div>
-        <div class="thumbs"><span class="t-h"><svg><use href="art.svg#necklace"/></svg></span><span class="t-m"><svg><use href="art.svg#jhumka"/></svg></span><span class="t-i"><svg><use href="art.svg#necklace"/></svg></span></div>
+        <div><h3>Jewellery artwork</h3><p>A serpent series: necklaces and pieces drawn in Illustrator.</p><span class="count">3 pieces</span></div>
+        <div class="thumbs jw"><span><img src="../assets/img/jewellery/serpent-1-study.png" alt="Serpent study in navy and saffron" loading="lazy"></span><span><img src="../assets/img/jewellery/serpent-2-necklace.png" alt="Serpent necklace with strands of green stones" loading="lazy"></span><span><img src="../assets/img/jewellery/serpent-3-coil.png" alt="Coiled serpent with patterned scales around a magenta stone" loading="lazy"></span></div>
       </a></li>
     </ul>
   </section>

@@ -106,6 +106,8 @@ a { color: inherit; }
 .pieces .art { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 0; color: var(--ink); }
 .pieces .art svg { width: 44%; max-width: 170px; height: auto; aspect-ratio: 4 / 5; }
 .pieces li.w .art svg { width: 26%; }
+.pieces .art.jw { container-type: inline-size; gap: .75rem; }
+.pieces .art.jw img { height: min(290px, 48cqw); width: auto; box-shadow: 0 0 0 1px rgba(28,34,48,.18); }
 .pieces .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; font-size: .95rem; }
 .pieces .foot .marks { font-size: 1.2rem; }
 .pieces .foot span:last-child { opacity: .7; white-space: nowrap; }
@@ -213,8 +215,8 @@ a { color: inherit; }
       </a></li>
       <li class="w s4"><a href="#">
         <h3>Jewellery artwork</h3>
-        <div class="art"><svg><use href="art.svg#necklace"/></svg><svg><use href="art.svg#jhumka"/></svg></div>
-        <div class="foot"><span class="marks">Piece 7 of 7, drawn in Illustrator</span><span>4 pieces</span></div>
+        <div class="art jw"><img src="../assets/img/jewellery/serpent-1-study.png" alt="Serpent study in navy and saffron" loading="lazy"><img src="../assets/img/jewellery/serpent-2-necklace.png" alt="Serpent necklace with strands of green stones" loading="lazy"><img src="../assets/img/jewellery/serpent-3-coil.png" alt="Coiled serpent with patterned scales around a magenta stone" loading="lazy"></div>
+        <div class="foot"><span class="marks">Piece 7 of 7, serpent series in Illustrator</span><span>3 pieces</span></div>
       </a></li>
     </ul>
   </section>

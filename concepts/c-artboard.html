@@ -109,6 +109,9 @@ a { color: inherit; }
 .grid .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 1rem 0; }
 .grid .art svg { width: 46%; max-width: 180px; height: auto; aspect-ratio: 4 / 5; }
 .grid .ab.w .art svg { width: 24%; }
+.grid .art.jw { gap: .75rem; }
+.grid .art.jw { container-type: inline-size; }
+.grid .art.jw img { height: min(300px, 48cqw); width: auto; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .grid h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; }
 .grid .meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin-top: .35rem; }
 .tint-a { background: #f6eef2; } .tint-b { background: #eef1f4; } .tint-c { background: #f3f1ea; }
@@ -196,7 +199,7 @@ a { color: inherit; }
           <a class="sheet tint-c" href="#"><div class="art" style="color:var(--rani)"><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:24%"><use href="art.svg#buti"/></svg><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:18%;color:var(--ink)"><use href="art.svg#phool"/></svg><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:24%;rotate:180deg"><use href="art.svg#buti"/></svg></div><h3>Illustrator motifs</h3><div class="meta"><span>Motifs, repeats, colourways</span><span>6</span></div></a>
         </div>
         <div class="ab h" id="jw"><span class="label">5 &nbsp;Jewellery artwork</span>
-          <a class="sheet" href="#"><div class="art"><svg><use href="art.svg#necklace"/></svg><svg><use href="art.svg#jhumka"/></svg></div><h3>Jewellery artwork</h3><div class="meta"><span>Drawn in Illustrator</span><span>4</span></div></a>
+          <a class="sheet" href="#"><div class="art jw"><img src="../assets/img/jewellery/serpent-1-study.png" alt="Serpent study in navy and saffron" loading="lazy"><img src="../assets/img/jewellery/serpent-2-necklace.png" alt="Serpent necklace with strands of green stones" loading="lazy"><img src="../assets/img/jewellery/serpent-3-coil.png" alt="Coiled serpent with patterned scales around a magenta stone" loading="lazy"></div><h3>Jewellery artwork</h3><div class="meta"><span>Serpent series, Illustrator</span><span>3</span></div></a>
         </div>
         <div class="ab" id="mk"><span class="label">6 &nbsp;Mockups</span>
           <a class="sheet tint-b" href="#"><div class="art"><svg><use href="art.svg#tee"/></svg></div><h3>Mockups</h3><div class="meta"><span>Print placement</span><span>4</span></div></a>
