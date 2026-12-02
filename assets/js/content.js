@@ -26,6 +26,7 @@
   const shoreBoard = img(SHORE + "05-mood-board.webp", 864, 1152, "Mood board: Echoes of Sorrow", "Mood board titled Echoes of Sorrow, a concept study on coastal melancholy: a flowing blue tulle gown on a rocky shore, beaded bodice detail, waves, fabric swatches, sea glass, shells, a fashion illustration and a palette from sky blue and sea-glass teal to deep ocean azure, periwinkle, sea-foam mist and pearl white");
   const shoreInspiration = img(SHORE + "06-inspiration-board.webp", 1131, 1600, "Inspiration board: Tidal Whispers", "Inspiration board titled Tidal Whispers: a teal gown with ruffled tiers and gold shell details, an open shell holding a pearl, a blue spiral shell, a model in silver with layered pearls, and a blue sea-glass texture");
   const shoreTheme = img(SHORE + "00-theme-board.webp", 1131, 1600, "Theme board: Echoes of the Shore", "Theme board titled Echoes of shore: blue sheer fabric swirling over a wave breaking on sand, sea foam, bubbles, a sandcastle, blue coral, a shell, a starfish and a message in a bottle");
+  const shoreConcept = img(SHORE + "01-concept-board.webp", 1131, 1600, "Concept board: Ephemeral Beauty", "Concept board titled Ephemeral Beauty: layered sand textures, teal sea-foam shapes, an open shell holding a pearl, a striped nautilus shell and a teal watercolour flower with gold stamens");
   const serpentBoard = img(SERPENT + "serpent-0-mood-board.webp", 861, 1218, "Serpentine Elegance mood board",
     "Serpentine Elegance mood board: snake references, inspiration sketches, a palette of emerald, onyx, gold, pearl and magenta, materials and design direction");
 
@@ -57,10 +58,11 @@
         projects: [
           {
             title: "Echoes of the Shore",
-            note: "Assignment 3: theme, design brief, research, market research, inspiration and mood board",
+            note: "Assignment 3: theme, concept, design brief, research, market research, inspiration and mood board",
             large: true,   // text pages: show them big enough to read
             text: "Inspired by the connection between ocean waves and the shore: calmness, rhythm and transformation. Waves, sea foam, sand textures, seashells and coral become flowing silhouettes with soft drapes and layering, set against structured elements that stand for the sand. Asymmetry keeps it organic.",
             facts: [
+              ["Concept", "Ephemeral Beauty"],
               ["Palette", "Aqua blue, deep ocean blue, seafoam green, sandy beige, pearl white and coral pink"],
               ["Silhouette", "Fluid, asymmetric and layered; relaxed, breezy and elegant"],
               ["Fabrics", "Chiffon, georgette and organza for movement; cotton and linen for comfort; textured fabrics for sand and marine surfaces"],
@@ -70,6 +72,7 @@
             ],
             images: [
               shoreTheme,
+              shoreConcept,
               img(SHORE + "03-design-brief.webp", 1131, 1600, "Design brief", "Design brief for Echoes of the Shore: concept, inspiration, design direction, colour palette, fabric and surface details, over a photo of waves on a sandy shore"),
               img(SHORE + "01-design-brief.webp", 720, 1280, "Research: theme, inspiration, palette, silhouette", "Research page 1 for Echoes of the Shore: theme overview, inspiration and design direction, colour palette and silhouette direction"),
               img(SHORE + "02-design-brief.webp", 720, 1280, "Research: fabrics, techniques, trims, aesthetic", "Research page 2 for Echoes of the Shore: fabric and material, surface techniques, trims and embellishments, and overall aesthetic"),
@@ -204,10 +207,10 @@
         cover: [SHORE + "06-inspiration-board.webp", SHORE + "05-mood-board.webp", BRIDAL + "01-mood-board.webp", SERPENT + "serpent-0-mood-board.webp"],
         projects: [
           {
-            title: "Mood boards",
+            title: "Collection boards",
             note: "From the collections on this site",
-            text: "The boards behind Echoes of the Shore (theme, inspiration and mood), the Anita Dongre bridal collection and Serpentine Elegance.",
-            images: [shoreTheme, shoreInspiration, shoreBoard, bridalBoard, serpentBoard],
+            text: "The boards behind Echoes of the Shore (theme, concept, inspiration and mood), the Anita Dongre bridal collection and Serpentine Elegance.",
+            images: [shoreTheme, shoreConcept, shoreInspiration, shoreBoard, bridalBoard, serpentBoard],
           },
         ],
       },
