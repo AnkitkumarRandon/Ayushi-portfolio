@@ -54,7 +54,7 @@
         projects: [
           {
             title: "Echoes of the Shore",
-            note: "Assignment 3: design brief and research",
+            note: "Assignment 3: design brief, research and market research",
             large: true,   // text pages: show them big enough to read
             text: "Inspired by the connection between ocean waves and the shore: calmness, rhythm and transformation. Waves, sea foam, sand textures, seashells and coral become flowing silhouettes with soft drapes and layering, set against structured elements that stand for the sand. Asymmetry keeps it organic.",
             facts: [
@@ -63,11 +63,13 @@
               ["Fabrics", "Chiffon, georgette and organza for movement; cotton and linen for comfort; textured fabrics for sand and marine surfaces"],
               ["Techniques", "Draping, layering, pleating and gathering"],
               ["Trims", "Shell buttons, pearls, rope-inspired details, wave-like embroidery and a subtle shimmer"],
+              ["Market", "Avant-garde statement pieces, worn as wearable art, for celebrities, stylists, influencers and niche buyers. Reference designer: Gaurav Gupta"],
             ],
             images: [
               img(SHORE + "03-design-brief.webp", 1131, 1600, "Design brief", "Design brief for Echoes of the Shore: concept, inspiration, design direction, colour palette, fabric and surface details, over a photo of waves on a sandy shore"),
               img(SHORE + "01-design-brief.webp", 720, 1280, "Research: theme, inspiration, palette, silhouette", "Research page 1 for Echoes of the Shore: theme overview, inspiration and design direction, colour palette and silhouette direction"),
               img(SHORE + "02-design-brief.webp", 720, 1280, "Research: fabrics, techniques, trims, aesthetic", "Research page 2 for Echoes of the Shore: fabric and material, surface techniques, trims and embellishments, and overall aesthetic"),
+              img(SHORE + "04-market-research.webp", 1131, 1600, "Market research", "Market research for Echoes of the Shore: avant-garde fashion in India, designers like Gaurav Gupta, and a target market of celebrities, stylists, influencers and niche buyers"),
             ],
           },
           {
