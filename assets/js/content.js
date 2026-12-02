@@ -50,13 +50,13 @@
         title: "Portfolio development",
         summary: "Echoes of the Shore, bridal collection",
         intro: "Collections taken from the first mood board to finished looks.",
-        cover: [SHORE + "01-design-brief.webp", BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp", BRIDAL + "03-mehendi-look.webp"],
+        cover: [SHORE + "03-design-brief.webp", BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp", BRIDAL + "03-mehendi-look.webp"],
         projects: [
           {
             title: "Echoes of the Shore",
-            note: "Assignment 3, research and design direction",
+            note: "Assignment 3: design brief and research",
             large: true,   // text pages: show them big enough to read
-            text: "Inspired by the meeting of ocean waves and sandy shores: fluid motion against grounded stillness. Waves, sea foam, sand textures, seashells and coral become soft curves, flowing structures and organic forms. The motion of water leads the draping; sand patterns lead the textured layering.",
+            text: "Inspired by the connection between ocean waves and the shore: calmness, rhythm and transformation. Waves, sea foam, sand textures, seashells and coral become flowing silhouettes with soft drapes and layering, set against structured elements that stand for the sand. Asymmetry keeps it organic.",
             facts: [
               ["Palette", "Aqua blue, deep ocean blue, seafoam green, sandy beige, pearl white and coral pink"],
               ["Silhouette", "Fluid, asymmetric and layered; relaxed, breezy and elegant"],
@@ -65,6 +65,7 @@
               ["Trims", "Shell buttons, pearls, rope-inspired details, wave-like embroidery and a subtle shimmer"],
             ],
             images: [
+              img(SHORE + "03-design-brief.webp", 1131, 1600, "Design brief", "Design brief for Echoes of the Shore: concept, inspiration, design direction, colour palette, fabric and surface details, over a photo of waves on a sandy shore"),
               img(SHORE + "01-design-brief.webp", 720, 1280, "Research: theme, inspiration, palette, silhouette", "Research page 1 for Echoes of the Shore: theme overview, inspiration and design direction, colour palette and silhouette direction"),
               img(SHORE + "02-design-brief.webp", 720, 1280, "Research: fabrics, techniques, trims, aesthetic", "Research page 2 for Echoes of the Shore: fabric and material, surface techniques, trims and embellishments, and overall aesthetic"),
             ],
