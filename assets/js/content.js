@@ -48,10 +48,27 @@
         slug: "portfolio-development",
         code: "Pf",
         title: "Portfolio development",
-        summary: "Bridal collection, Echoes of the Shore",
+        summary: "Echoes of the Shore, bridal collection",
         intro: "Collections taken from the first mood board to finished looks.",
-        cover: [BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp", BRIDAL + "03-mehendi-look.webp", BRIDAL + "05-jacket-palazzo-look.webp"],
+        cover: [SHORE + "01-design-brief.webp", BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp", BRIDAL + "03-mehendi-look.webp"],
         projects: [
+          {
+            title: "Echoes of the Shore",
+            note: "Assignment 3, research and design direction",
+            large: true,   // text pages: show them big enough to read
+            text: "Inspired by the meeting of ocean waves and sandy shores: fluid motion against grounded stillness. Waves, sea foam, sand textures, seashells and coral become soft curves, flowing structures and organic forms. The motion of water leads the draping; sand patterns lead the textured layering.",
+            facts: [
+              ["Palette", "Aqua blue, deep ocean blue, seafoam green, sandy beige, pearl white and coral pink"],
+              ["Silhouette", "Fluid, asymmetric and layered; relaxed, breezy and elegant"],
+              ["Fabrics", "Chiffon, georgette and organza for movement; cotton and linen for comfort; textured fabrics for sand and marine surfaces"],
+              ["Techniques", "Draping, layering, pleating and gathering"],
+              ["Trims", "Shell buttons, pearls, rope-inspired details, wave-like embroidery and a subtle shimmer"],
+            ],
+            images: [
+              img(SHORE + "01-design-brief.webp", 720, 1280, "Research: theme, inspiration, palette, silhouette", "Research page 1 for Echoes of the Shore: theme overview, inspiration and design direction, colour palette and silhouette direction"),
+              img(SHORE + "02-design-brief.webp", 720, 1280, "Research: fabrics, techniques, trims, aesthetic", "Research page 2 for Echoes of the Shore: fabric and material, surface techniques, trims and embellishments, and overall aesthetic"),
+            ],
+          },
           {
             title: "Bridal collection",
             note: "Student brief for Anita Dongre, drawn in Adobe Illustrator",
@@ -62,16 +79,6 @@
               img(BRIDAL + "03-mehendi-look.webp", 1194, 1601, "Mehendi look", "Mehendi look: green lehenga with a patchwork bodice, petal-shaped hem panels and a printed dupatta"),
               img(BRIDAL + "04-kurta-palazzo-look.webp", 918, 1429, "Kurta and palazzo", "Green kurta and palazzo with pink floral embroidery and a pink-to-green dupatta"),
               img(BRIDAL + "05-jacket-palazzo-look.webp", 865, 1298, "Long jacket and palazzo", "Long grey-blue open jacket over palazzo, with floral print and pink borders"),
-            ],
-          },
-          {
-            title: "Echoes of the Shore",
-            note: "Design brief and research",
-            large: true,   // text pages: show them big enough to read
-            text: "Inspired by the meeting of ocean waves and sandy shores: fluid motion against grounded stillness. Waves, sea foam, sand, shells and coral lead to soft curves, draping and textured layering, in aqua blue, deep ocean blue, seafoam green, sandy beige, pearl white and coral pink. Fabrics are light and breathable: chiffon, georgette, organza, cotton and linen.",
-            images: [
-              img(SHORE + "01-design-brief.webp", 720, 1280, "Brief: theme, inspiration, palette, silhouette", "Design brief page 1 for Echoes of the Shore: theme overview, inspiration and design direction, colour palette and silhouette direction"),
-              img(SHORE + "02-design-brief.webp", 720, 1280, "Brief: fabrics, techniques, trims, aesthetic", "Design brief page 2 for Echoes of the Shore: fabric and material, surface techniques, trims and embellishments, and overall aesthetic"),
             ],
           },
         ],

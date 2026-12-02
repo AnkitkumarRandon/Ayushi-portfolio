@@ -141,6 +141,9 @@ a { color: inherit; }
 .project h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; margin: 0 0 .5rem; }
 .project .note { margin: 0; color: var(--muted); font-size: .95rem; }
 .project .text { margin: 0; max-width: 60ch; }
+.project .facts { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem 1rem; margin: 1.25rem 0 0; max-width: 60ch; font-size: .95rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.project .facts dt { color: var(--muted); }
+.project .facts dd { margin: 0; }
 
 /* justified rows: every image in a row shares one height */
 .gallery { --row: clamp(180px, 26vw, 360px); display: flex; flex-wrap: wrap; gap: .75rem; }
