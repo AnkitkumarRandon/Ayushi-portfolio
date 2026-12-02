@@ -27,6 +27,7 @@
   const shoreInspiration = img(SHORE + "06-inspiration-board.webp", 1131, 1600, "Inspiration board: Tidal Whispers", "Inspiration board titled Tidal Whispers: a teal gown with ruffled tiers and gold shell details, an open shell holding a pearl, a blue spiral shell, a model in silver with layered pearls, and a blue sea-glass texture");
   const shoreTheme = img(SHORE + "00-theme-board.webp", 1131, 1600, "Theme board: Echoes of the Shore", "Theme board titled Echoes of shore: blue sheer fabric swirling over a wave breaking on sand, sea foam, bubbles, a sandcastle, blue coral, a shell, a starfish and a message in a bottle");
   const shoreConcept = img(SHORE + "01-concept-board.webp", 1131, 1600, "Concept board: Ephemeral Beauty", "Concept board titled Ephemeral Beauty: layered sand textures, teal sea-foam shapes, an open shell holding a pearl, a striped nautilus shell and a teal watercolour flower with gold stamens");
+  const shoreColour = img(SHORE + "07-colour-board.webp", 1131, 1600, "Colour board: seven Pantone shades", "Colour board over an illustration of waves on a sandy beach with shells and a starfish: seven swatches labelled P 123-5C, P 123-13C, P 133-3C, P 13-7C, P 118-12C, P 1-9C and P 64-11C, from grey-blue, deep teal and seafoam to sand, sky blue, ivory and coral");
   const serpentBoard = img(SERPENT + "serpent-0-mood-board.webp", 861, 1218, "Serpentine Elegance mood board",
     "Serpentine Elegance mood board: snake references, inspiration sketches, a palette of emerald, onyx, gold, pearl and magenta, materials and design direction");
 
@@ -58,12 +59,12 @@
         projects: [
           {
             title: "Echoes of the Shore",
-            note: "Assignment 3: theme, concept, design brief, research, market research, inspiration and mood board",
+            note: "Assignment 3: theme, concept, design brief, research, market research, inspiration, mood and colour boards",
             large: true,   // text pages: show them big enough to read
             text: "Inspired by the connection between ocean waves and the shore: calmness, rhythm and transformation. Waves, sea foam, sand textures, seashells and coral become flowing silhouettes with soft drapes and layering, set against structured elements that stand for the sand. Asymmetry keeps it organic.",
             facts: [
               ["Concept", "Ephemeral Beauty"],
-              ["Palette", "Aqua blue, deep ocean blue, seafoam green, sandy beige, pearl white and coral pink"],
+              ["Palette", "Grey-blue, deep teal, seafoam, sand, sky blue, ivory and coral (Pantone P 123-5C, P 123-13C, P 133-3C, P 13-7C, P 118-12C, P 1-9C, P 64-11C)"],
               ["Silhouette", "Fluid, asymmetric and layered; relaxed, breezy and elegant"],
               ["Fabrics", "Chiffon, georgette and organza for movement; cotton and linen for comfort; textured fabrics for sand and marine surfaces"],
               ["Techniques", "Draping, layering, pleating and gathering"],
@@ -79,6 +80,7 @@
               img(SHORE + "04-market-research.webp", 1131, 1600, "Market research", "Market research for Echoes of the Shore: avant-garde fashion in India, designers like Gaurav Gupta, and a target market of celebrities, stylists, influencers and niche buyers"),
               shoreInspiration,
               shoreBoard,
+              shoreColour,
             ],
           },
           {
@@ -209,8 +211,8 @@
           {
             title: "Collection boards",
             note: "From the collections on this site",
-            text: "The boards behind Echoes of the Shore (theme, concept, inspiration and mood), the Anita Dongre bridal collection and Serpentine Elegance.",
-            images: [shoreTheme, shoreConcept, shoreInspiration, shoreBoard, bridalBoard, serpentBoard],
+            text: "The boards behind Echoes of the Shore (theme, concept, inspiration, mood and colour), the Anita Dongre bridal collection and Serpentine Elegance.",
+            images: [shoreTheme, shoreConcept, shoreInspiration, shoreBoard, shoreColour, bridalBoard, serpentBoard],
           },
         ],
       },
