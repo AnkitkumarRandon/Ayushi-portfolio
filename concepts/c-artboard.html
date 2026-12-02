@@ -104,6 +104,9 @@ a { color: inherit; }
 .grid .ab { grid-column: span 2; }
 .grid .ab.w { grid-column: span 4; }
 .grid .ab.h { grid-column: span 3; }
+.grid .ab.f { grid-column: 1 / -1; }
+.grid .art.clo { flex-direction: column; gap: 1rem; }
+.grid .art.clo img { width: 100%; max-width: 1120px; height: auto; }
 .grid a.sheet { display: flex; flex-direction: column; text-decoration: none; height: calc(100% - 1.6rem); min-height: 320px; padding: 1.25rem; outline: 1px solid transparent; transition: outline-color .12s; }
 .grid a.sheet:hover, .grid a.sheet:focus-visible { outline: 1px solid var(--rani); outline-offset: 0; }
 .grid .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 1rem 0; }
@@ -131,7 +134,7 @@ a { color: inherit; }
   .cover { grid-template-columns: 1fr; }
   .panel { position: static; max-width: 520px; }
   .grid .ab, .grid .ab.h { grid-column: span 3; }
-  .grid .ab.w { grid-column: 1 / -1; }
+  .grid .ab.w, .grid .ab.f { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .app { grid-template-columns: 1fr; }
@@ -156,11 +159,11 @@ a { color: inherit; }
   <nav class="rail" aria-label="Jump to work">
     <a href="#pf">Pf<span class="tip">Portfolio development</span></a>
     <a href="#ps">Ps<span class="tip">Photoshop work</span></a>
+    <a href="#c3">3D<span class="tip">CLO 3D</span></a>
     <a href="#ai">Ai<span class="tip">Illustrator motifs</span></a>
     <a href="#jw">Jw<span class="tip">Jewellery artwork</span></a>
     <a href="#mk">Mk<span class="tip">Mockups</span></a>
     <a href="#bd">Bd<span class="tip">Boards</span></a>
-    <a href="#c3">3D<span class="tip">CLO 3D</span></a>
   </nav>
 
   <main class="canvas">
@@ -195,20 +198,20 @@ a { color: inherit; }
         <div class="ab" id="ps"><span class="label">3 &nbsp;Photoshop work</span>
           <a class="sheet" href="#"><div class="art"><svg><use href="art.svg#dress"/></svg></div><h3>Photoshop work</h3><div class="meta"><span>Rendering, retouch</span><span>4</span></div></a>
         </div>
-        <div class="ab h" id="ai"><span class="label">4 &nbsp;Illustrator motifs</span>
+        <div class="ab f" id="c3"><span class="label">4 &nbsp;CLO 3D</span>
+          <a class="sheet" href="#"><div class="art clo"><img src="../assets/img/clo-3d/global-desi-look-1.png" alt="Look 1: pink draped crop top with a long trailing drape and white flared trousers, front, side and back views" loading="lazy"><img src="../assets/img/clo-3d/global-desi-look-2.png" alt="Look 2: cobalt strapless bodice, white overskirt and long blue skirt with a back drape, front, side and back views" loading="lazy"></div><h3>CLO 3D</h3><div class="meta"><span>Global Desi, two looks</span><span>2</span></div></a>
+        </div>
+        <div class="ab h" id="ai"><span class="label">5 &nbsp;Illustrator motifs</span>
           <a class="sheet tint-c" href="#"><div class="art" style="color:var(--rani)"><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:24%"><use href="art.svg#buti"/></svg><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:18%;color:var(--ink)"><use href="art.svg#phool"/></svg><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:24%;rotate:180deg"><use href="art.svg#buti"/></svg></div><h3>Illustrator motifs</h3><div class="meta"><span>Motifs, repeats, colourways</span><span>6</span></div></a>
         </div>
-        <div class="ab h" id="jw"><span class="label">5 &nbsp;Jewellery artwork</span>
+        <div class="ab h" id="jw"><span class="label">6 &nbsp;Jewellery artwork</span>
           <a class="sheet" href="#"><div class="art jw"><img src="../assets/img/jewellery/serpent-1-study.png" alt="Serpent study in navy and saffron" loading="lazy"><img src="../assets/img/jewellery/serpent-2-necklace.png" alt="Serpent necklace with strands of green stones" loading="lazy"><img src="../assets/img/jewellery/serpent-3-coil.png" alt="Coiled serpent with patterned scales around a magenta stone" loading="lazy"></div><h3>Jewellery artwork</h3><div class="meta"><span>Serpent series, Illustrator</span><span>3</span></div></a>
         </div>
-        <div class="ab" id="mk"><span class="label">6 &nbsp;Mockups</span>
+        <div class="ab h" id="mk"><span class="label">7 &nbsp;Mockups</span>
           <a class="sheet tint-b" href="#"><div class="art"><svg><use href="art.svg#tee"/></svg></div><h3>Mockups</h3><div class="meta"><span>Print placement</span><span>4</span></div></a>
         </div>
-        <div class="ab" id="bd"><span class="label">7 &nbsp;Boards</span>
+        <div class="ab h" id="bd"><span class="label">8 &nbsp;Boards</span>
           <a class="sheet" href="#"><div class="art"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:72%"><use href="art.svg#board"/></svg></div><h3>Boards</h3><div class="meta"><span>Mood, colour, fabric</span><span>5</span></div></a>
-        </div>
-        <div class="ab" id="c3"><span class="label">8 &nbsp;CLO 3D</span>
-          <a class="sheet tint-a" href="#"><div class="art"><svg><use href="art.svg#avatar"/></svg></div><h3>CLO 3D</h3><div class="meta"><span>Fit and drape</span><span>5</span></div></a>
         </div>
       </div>
     </section>
