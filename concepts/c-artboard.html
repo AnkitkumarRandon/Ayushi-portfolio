@@ -114,6 +114,9 @@ a { color: inherit; }
 .grid .ab.w .art svg { width: 24%; }
 .grid .art.jw { gap: .75rem; }
 .grid .art.jw { container-type: inline-size; }
+.grid .art.pd, .grid .art.bd { container-type: inline-size; gap: .75rem; }
+.grid .art.pd img { height: min(340px, 29cqw); width: auto; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.grid .art.bd img { height: min(340px, 62cqw); width: auto; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .grid .art.jw img { height: min(300px, 48cqw); width: auto; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .grid h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; }
 .grid .meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin-top: .35rem; }
@@ -193,7 +196,7 @@ a { color: inherit; }
       <div class="sh"><h2>Artboards</h2><p>Every body of work sits on its own board. Open one to see the full set.</p></div>
       <div class="grid">
         <div class="ab w" id="pf"><span class="label">2 &nbsp;Portfolio development</span>
-          <a class="sheet tint-a" href="#"><div class="art"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:34%"><use href="art.svg#board"/></svg><svg><use href="art.svg#dress"/></svg><svg><use href="art.svg#avatar"/></svg></div><h3>Portfolio development</h3><div class="meta"><span>Board to final look</span><span>3 collections</span></div></a>
+          <a class="sheet" href="#"><div class="art pd"><img src="../assets/img/portfolio-development/anita-dongre-bridal/01-mood-board.webp" alt="Mood board for a bridal collection inspired by Anita Dongre: wedding events, embroidery reference, keywords and colour palette" loading="lazy"><img src="../assets/img/portfolio-development/anita-dongre-bridal/02-haldi-look.webp" alt="Haldi look: red printed lehenga with paisley and chevron bands, saffron dupatta and potli bag" loading="lazy"><img src="../assets/img/portfolio-development/anita-dongre-bridal/03-mehendi-look.webp" alt="Mehendi look: green lehenga with a patchwork bodice, petal-shaped hem panels and a printed dupatta" loading="lazy"><img src="../assets/img/portfolio-development/anita-dongre-bridal/05-jacket-palazzo-look.webp" alt="Long grey-blue open jacket over palazzo, with floral print and pink borders" loading="lazy"></div><h3>Portfolio development</h3><div class="meta"><span>Bridal collection for Anita Dongre</span><span>1 collection</span></div></a>
         </div>
         <div class="ab" id="ps"><span class="label">3 &nbsp;Photoshop work</span>
           <a class="sheet" href="#"><div class="art"><svg><use href="art.svg#dress"/></svg></div><h3>Photoshop work</h3><div class="meta"><span>Rendering, retouch</span><span>4</span></div></a>
@@ -211,7 +214,7 @@ a { color: inherit; }
           <a class="sheet tint-b" href="#"><div class="art"><svg><use href="art.svg#tee"/></svg></div><h3>Mockups</h3><div class="meta"><span>Print placement</span><span>4</span></div></a>
         </div>
         <div class="ab h" id="bd"><span class="label">8 &nbsp;Boards</span>
-          <a class="sheet" href="#"><div class="art"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:72%"><use href="art.svg#board"/></svg></div><h3>Boards</h3><div class="meta"><span>Mood, colour, fabric</span><span>5</span></div></a>
+          <a class="sheet" href="#"><div class="art bd"><img src="../assets/img/portfolio-development/anita-dongre-bridal/01-mood-board.webp" alt="Mood board for a bridal collection inspired by Anita Dongre: wedding events, embroidery reference, keywords and colour palette" loading="lazy"></div><h3>Boards</h3><div class="meta"><span>Mood, colour, fabric</span><span>1</span></div></a>
         </div>
       </div>
     </section>

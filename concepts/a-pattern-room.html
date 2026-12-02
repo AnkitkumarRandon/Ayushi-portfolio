@@ -110,6 +110,9 @@ a { color: inherit; }
 .pieces li.w .art svg { width: 26%; }
 .pieces .art.clo { flex-direction: column; gap: 1rem; }
 .pieces .art.clo img { width: 100%; max-width: 1040px; height: auto; background: #fff; box-shadow: 0 0 0 1px rgba(28,34,48,.18); }
+.pieces .art.pd, .pieces .art.bd { container-type: inline-size; gap: .75rem; }
+.pieces .art.pd img { height: min(320px, 29cqw); width: auto; box-shadow: 0 0 0 1px rgba(28,34,48,.18); }
+.pieces .art.bd img { height: min(320px, 62cqw); width: auto; }
 .pieces .art.jw { container-type: inline-size; gap: .75rem; }
 .pieces .art.jw img { height: min(290px, 48cqw); width: auto; box-shadow: 0 0 0 1px rgba(28,34,48,.18); }
 .pieces .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; font-size: .95rem; }
@@ -118,10 +121,10 @@ a { color: inherit; }
 
 /* on the table: a featured project shown in sequence */
 .table { padding: 4rem 0 5rem; }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter-reset: s; }
-.steps figure { margin: 0; }
-.steps .frame { background: var(--chalk); color: var(--ink); aspect-ratio: 4 / 5; display: grid; place-items: center; }
-.steps .frame svg { width: 62%; height: auto; }
+.table { container-type: inline-size; }
+.steps { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.steps figure { margin: 0; width: min-content; }
+.steps img { display: block; height: min(400px, 22cqw); width: auto; }
 .steps figcaption { margin-top: .7rem; font-size: .95rem; }
 .steps figcaption b { font-family: var(--hand); color: var(--tape); font-weight: 700; font-size: 1.25rem; margin-right: .35rem; }
 
@@ -141,7 +144,7 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .pieces li, .pieces li.w, .pieces li.h { grid-column: span 6; }
-  .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps img { height: 52cqw; }
   .about { grid-template-columns: 1fr; }
   .piece .marks.tl { position: static; text-align: left; margin-bottom: 1.25rem; }
 }
@@ -189,8 +192,8 @@ a { color: inherit; }
     <ul class="pieces">
       <li class="w s1"><a href="#">
         <h3>Portfolio development</h3>
-        <div class="art"><svg><use href="art.svg#board"/></svg><svg><use href="art.svg#dress"/></svg><svg><use href="art.svg#kurta"/></svg></div>
-        <div class="foot"><span class="marks">Piece 1 of 7, research to final look</span><span>3 collections</span></div>
+        <div class="art pd"><img src="../assets/img/portfolio-development/anita-dongre-bridal/01-mood-board.webp" alt="Mood board for a bridal collection inspired by Anita Dongre: wedding events, embroidery reference, keywords and colour palette" loading="lazy"><img src="../assets/img/portfolio-development/anita-dongre-bridal/02-haldi-look.webp" alt="Haldi look: red printed lehenga with paisley and chevron bands, saffron dupatta and potli bag" loading="lazy"><img src="../assets/img/portfolio-development/anita-dongre-bridal/03-mehendi-look.webp" alt="Mehendi look: green lehenga with a patchwork bodice, petal-shaped hem panels and a printed dupatta" loading="lazy"><img src="../assets/img/portfolio-development/anita-dongre-bridal/05-jacket-palazzo-look.webp" alt="Long grey-blue open jacket over palazzo, with floral print and pink borders" loading="lazy"></div>
+        <div class="foot"><span class="marks">Piece 1 of 7, bridal collection for Anita Dongre</span><span>1 collection</span></div>
       </a></li>
       <li class="s3"><a href="#">
         <h3>Photoshop work</h3>
@@ -219,22 +222,23 @@ a { color: inherit; }
       </a></li>
       <li class="h s4"><a href="#">
         <h3>Boards</h3>
-        <div class="art"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:70%"><use href="art.svg#board"/></svg></div>
-        <div class="foot"><span class="marks">Piece 7 of 7</span><span>5 pieces</span></div>
+        <div class="art bd"><img src="../assets/img/portfolio-development/anita-dongre-bridal/01-mood-board.webp" alt="Mood board for a bridal collection inspired by Anita Dongre: wedding events, embroidery reference, keywords and colour palette" loading="lazy"></div>
+        <div class="foot"><span class="marks">Piece 7 of 7</span><span>1 board</span></div>
       </a></li>
     </ul>
   </section>
 
   <section class="table">
     <div class="sh">
-      <h2>On the table: Collection 01</h2>
-      <p>How one look travelled from board to avatar. The real project page follows this order.</p>
+      <h2>On the table: Bridal collection</h2>
+      <p>A student brief for Anita Dongre: one mood board, then four looks for the wedding week.</p>
     </div>
     <div class="steps">
-      <figure><div class="frame"><svg viewBox="0 0 250 200"><use href="art.svg#board"/></svg></div><figcaption><b>1</b>Mood and colour board</figcaption></figure>
-      <figure><div class="frame" style="color:var(--marker)"><svg viewBox="0 0 100 100" style="width:44%"><use href="art.svg#buti"/></svg></div><figcaption><b>2</b>Motif drawn in Illustrator</figcaption></figure>
-      <figure><div class="frame"><svg viewBox="0 0 200 250"><use href="art.svg#kurta"/></svg></div><figcaption><b>3</b>Technical flat</figcaption></figure>
-      <figure><div class="frame"><svg viewBox="0 0 200 250"><use href="art.svg#avatar"/></svg></div><figcaption><b>4</b>Fitted in CLO 3D</figcaption></figure>
+      <figure><img src="../assets/img/portfolio-development/anita-dongre-bridal/01-mood-board.webp" alt="Mood board for a bridal collection inspired by Anita Dongre: wedding events, embroidery reference, keywords and colour palette" loading="lazy"><figcaption><b>1</b>Mood and colour board</figcaption></figure>
+      <figure><img src="../assets/img/portfolio-development/anita-dongre-bridal/02-haldi-look.webp" alt="Haldi look: red printed lehenga with paisley and chevron bands, saffron dupatta and potli bag" loading="lazy"><figcaption><b>2</b>Haldi look</figcaption></figure>
+      <figure><img src="../assets/img/portfolio-development/anita-dongre-bridal/03-mehendi-look.webp" alt="Mehendi look: green lehenga with a patchwork bodice, petal-shaped hem panels and a printed dupatta" loading="lazy"><figcaption><b>3</b>Mehendi look</figcaption></figure>
+      <figure><img src="../assets/img/portfolio-development/anita-dongre-bridal/04-kurta-palazzo-look.webp" alt="Green kurta and palazzo with pink floral embroidery and a pink-to-green dupatta" loading="lazy"><figcaption><b>4</b>Kurta and palazzo</figcaption></figure>
+      <figure><img src="../assets/img/portfolio-development/anita-dongre-bridal/05-jacket-palazzo-look.webp" alt="Long grey-blue open jacket over palazzo, with floral print and pink borders" loading="lazy"><figcaption><b>5</b>Long jacket and palazzo</figcaption></figure>
     </div>
   </section>
 
