@@ -8,52 +8,53 @@
 <meta property="og:title" content="Ayushi Dixit, fashion designer">
 <meta property="og:description" content="Collections, Photoshop renders, Illustrator motifs, jewellery artwork, boards and CLO 3D.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/clo-3d/global-desi-look-1.webp">
+<meta property="og:image" content="assets/img/portfolio-development/echoes-of-the-shore/18-clo-look-01.webp">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="bar">
-  <a class="file" href="#"><b>ayushi-dixit-portfolio.ai</b><span id="file-where">@ 100% (RGB/Preview)</span></a>
-  <nav aria-label="Main"><a href="#work" aria-current="page">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<header class="head wrap">
+  <a class="brand" href="#">Ayushi Dixit</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
+<nav class="sections wrap" id="sections" aria-label="Sections" hidden></nav>
 
-<div class="app">
-  <nav class="rail" id="rail" aria-label="Sections"></nav>
-
-  <main class="canvas">
-   <div id="home">
-    <section class="cover">
-      <div class="ab">
-        <span class="label">1&nbsp; Cover</span>
-        <div class="sheet">
-          <div class="sel"><h1>Ayushi Dixit</h1><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="dim" aria-hidden="true">Fashion designer</span></div>
-          <p class="lede">Prints, motifs, boards and jewellery, made in Photoshop and Illustrator, then <em>fitted in CLO 3D.</em></p>
-        </div>
+<main>
+  <div id="home">
+    <section class="yardage" aria-labelledby="name">
+      <div class="field" id="field" aria-hidden="true"></div>
+      <div class="resist">
+        <h1 id="name">Ayushi Dixit</h1>
+        <p class="role">Fashion designer</p>
+        <p class="lede">Motifs, prints, boards and jewellery drawn in Photoshop and Illustrator, then built into garments in CLO 3D.</p>
       </div>
-      <aside class="panel" id="about" aria-label="About Ayushi"></aside>
     </section>
+    <div class="kinari" aria-hidden="true"></div>
 
-    <section id="work">
-      <div class="sh"><h2>Artboards</h2><p>Every body of work sits on its own board. Open one to see the full set.</p></div>
-      <div class="grid" id="grid"></div>
+    <section class="wrap work" id="work">
+      <div class="work-head">
+        <h2>Work</h2>
+        <p>Every body of work, from the first mood board to the final look. Open one to see everything in it.</p>
+      </div>
+      <ul class="rows" id="rows"></ul>
       <noscript><p>This portfolio needs JavaScript to show the work.</p></noscript>
     </section>
 
-    <section class="ab end" id="contact">
-      <span class="label" id="contact-label">Contact</span>
-      <div class="sheet">
-        <div id="contact-main"></div>
-        <div id="contact-side"></div>
+    <div class="kinari" aria-hidden="true"></div>
+    <section class="dyed" id="about">
+      <div class="wrap cols">
+        <div id="about-body"></div>
+        <div id="contact"></div>
       </div>
+      <div class="wrap"><small id="copy"></small></div>
     </section>
-   </div>
-   <div id="page" hidden></div>
-  </main>
-</div>
+  </div>
+
+  <div id="page" class="wrap" hidden></div>
+</main>
 
 <dialog class="viewer" id="viewer" aria-label="Image viewer">
   <div class="top"><span class="hint-keys">Press the arrow keys to move between images</span><span class="hint-touch">Swipe to move between images</span><button type="button" class="close">Close</button></div>

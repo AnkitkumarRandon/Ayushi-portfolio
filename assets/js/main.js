@@ -16,64 +16,61 @@
   const imgTag = (im, extra = "") =>
     `<img src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"${extra}>`;
 
-  /* ---------- rail: one button per section ---------- */
-  function renderRail(current) {
-    $("#rail").innerHTML = visible
-      .map((s) => `<a href="${sectionUrl(s)}"${s === current ? ' aria-current="page"' : ""}>${esc(s.code)}<span class="tip">${esc(s.title)}</span></a>`)
-      .join("");
+  /* ---------- the printed yardage: her own motifs, stamped off-register ---------- */
+  function printYardage() {
+    const field = $("#field");
+    const stamps = ["cow", "dancer", "krishna", "krishna-calf"].map((n) => `url(assets/img/stamps/${n}.webp)`);
+    const W = field.offsetWidth, H = field.offsetHeight;
+    const step = W < 700 ? 96 : 128;           // spacing of the repeat
+    const size = Math.round(step * 0.62);      // size of one stamp
+    const jitter = () => (Math.random() - 0.5) * 6;
+    let html = "";
+    for (let r = 0, y = 0; y < H; r++, y += step * 0.72) {
+      const shift = r % 2 ? step / 2 : 0;      // half-drop repeat
+      for (let c = 0, x = shift; x < W; c++, x += step) {
+        const m = stamps[(r + c) % stamps.length];
+        const red = (r * 3 + c) % 7 === 0 ? " red" : "";
+        const d = (r * 0.08 + (x / W) * 0.55).toFixed(2);
+        const o = (0.84 + Math.random() * 0.16).toFixed(2);
+        html += `<span class="stamp${red}" style="-webkit-mask-image:${m};mask-image:${m};width:${size}px;height:${size}px;left:${(x + jitter()).toFixed(1)}px;top:${(y + jitter()).toFixed(1)}px;rotate:${jitter().toFixed(1)}deg;--d:${d}s;--o:${o}"></span>`;
+        html += `<span class="dot" style="left:${x + size + (step - size) / 2 - 7}px;top:${y + size / 2 - 7}px;--d:${(+d + 0.3).toFixed(2)}s"></span>`;
+      }
+    }
+    field.innerHTML = html;
   }
 
   /* ---------- home (built once) ---------- */
   function renderHome() {
-    // about panel: only the fields that are filled in
+    $("#rows").innerHTML = visible
+      .map((s) => {
+        const imgs = s.cover.map((src) => bySrc.get("assets/img/" + src)).filter(Boolean);
+        const sum = imgs.reduce((a, im) => a + ratio(im), 0);
+        const h = `min(320px, calc((100cqw - ${(imgs.length - 1) * 0.75}rem) / ${sum.toFixed(3)}))`;
+        return `<li><a href="${sectionUrl(s)}">
+          <div><h3>${esc(s.title)}</h3><p>${esc(s.intro)}</p><span class="count">${esc(s.summary)} · ${plural(allImages(s).length, "image")}</span></div>
+          <div class="thumbs">${imgs.map((im) => imgTag(im, ` style="height:${h}"`)).join("")}</div></a></li>`;
+      })
+      .join("");
+
+    // about: only the fields that are filled in
     const rows = [["Role", D.role], ["Studied", D.studied], ["Based in", D.basedIn], ["Tools", D.tools], ["Open to", D.openTo]]
       .filter(([, v]) => v)
       .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
       .join("");
-    $("#about").innerHTML =
+    $("#about-body").innerHTML =
       `<h2>About</h2>` +
-      (D.bio ? `<p class="bio">${esc(D.bio)}</p>` : "") +
+      (D.bio ? `<p>${esc(D.bio)}</p>` : `<p>${esc(D.lede)}</p>`) +
       `<dl>${rows}</dl>` +
-      (D.cv ? `<a class="act" href="${esc(D.cv)}" target="_blank" rel="noopener">Open CV (PDF)</a>` : "");
+      (D.cv ? `<a class="cv" href="${esc(D.cv)}" target="_blank" rel="noopener">Open CV (PDF)</a>` : "");
 
-    // a half-width board left alone in its row spans the full width
-    const sizes = visible.map((s) => (s.coverLayout === "stack" || s.wide ? "f" : "h"));
-    let run = 0;
-    sizes.forEach((sz, i) => {
-      if (sz === "h") run++;
-      const runEnds = sz === "h" && (i === sizes.length - 1 || sizes[i + 1] === "f");
-      if (runEnds && run % 2 === 1) sizes[i] = "f";
-      if (sz === "f" || runEnds) run = 0;
-    });
-
-    $("#grid").innerHTML = visible
-      .map((s, i) => {
-        const imgs = s.cover.map((src) => bySrc.get("assets/img/" + src)).filter(Boolean);
-        let art;
-        if (s.coverLayout === "stack") {
-          art = `<div class="art stack">${imgs.map((im) => imgTag(im)).join("")}</div>`;
-        } else {
-          const sum = imgs.reduce((a, im) => a + ratio(im), 0);
-          const maxH = sizes[i] === "f" ? 380 : 330;
-          const h = `min(${maxH}px, calc((100cqw - ${(imgs.length - 1) * 0.75}rem) / ${sum.toFixed(3)}))`;
-          art = `<div class="art">${imgs.map((im) => imgTag(im, ` style="height:${h}"`)).join("")}</div>`;
-        }
-        return `<div class="ab ${sizes[i]}"><span class="label">${i + 2}&nbsp; ${esc(s.title)}</span>
-          <a class="sheet card" href="${sectionUrl(s)}">${art}<h3>${esc(s.title)}</h3>
-          <div class="meta"><span>${esc(s.summary)}</span><span>${plural(allImages(s).length, "image")}</span></div></a></div>`;
-      })
-      .join("");
-
-    $("#contact-label").innerHTML = `${visible.length + 2}&nbsp; Contact`;
     const links = [["Instagram", D.instagram], ["LinkedIn", D.linkedin], ["Behance", D.behance]].filter(([, v]) => v);
-    $("#contact-main").innerHTML =
-      `<h2>Let's work together</h2>` +
+    $("#contact").innerHTML =
+      `<h2>Contact</h2>` +
       (D.email
         ? `<a class="mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>`
-        : `<p class="soon">Email and social links are on their way.</p>`);
-    $("#contact-side").innerHTML =
-      (links.length ? `<ul>${links.map(([k, v]) => `<li><a href="${esc(v)}" rel="noopener" target="_blank"><span>${k}</span><span>Open profile</span></a></li>`).join("")}</ul>` : "") +
-      `<small>© ${new Date().getFullYear()} ${esc(D.name)}</small>`;
+        : `<p class="soon">Email and social links are on their way.</p>`) +
+      (links.length ? `<div class="links">${links.map(([k, v]) => `<a href="${esc(v)}" rel="noopener" target="_blank">${k}</a>`).join("")}</div>` : "");
+    $("#copy").textContent = `© ${new Date().getFullYear()} ${D.name}`;
   }
 
   /* ---------- section view ---------- */
@@ -81,34 +78,35 @@
 
   function renderSection(sec) {
     document.title = `${sec.title}, ${D.name}`;
-    $("#file-where").textContent = `/ ${sec.title}`;
     const images = allImages(sec);
     viewerImages = images;
 
-    let html = `<section class="ab page-head"><span class="label">${esc(sec.code)}&nbsp; ${esc(sec.title)}</span><div class="sheet">
-      <a class="crumb" href="#work">All artboards</a>
-      <h1>${esc(sec.title)}</h1><p>${esc(sec.intro)}</p></div></section>`;
+    $("#sections").innerHTML = visible
+      .map((s) => `<a href="${sectionUrl(s)}"${s === sec ? ' aria-current="page"' : ""}>${esc(s.title)}</a>`)
+      .join("");
+
+    let html = `<section class="page-head"><a class="crumb" href="#work">All work</a>
+      <h1>${esc(sec.title)}</h1><p>${esc(sec.intro)}</p></section>`;
 
     if (!images.length) {
-      html += `<section class="ab empty"><span class="label">Coming soon</span><div class="sheet">
-        <p>Work for this section is being prepared. The other artboards are ready to look through.</p></div></section>`;
+      html += `<section class="empty"><p>Work for this section is being prepared. Everything else is ready to look through.</p></section>`;
     }
 
     let k = 0;
-    sec.projects.forEach((p, pi) => {
+    sec.projects.forEach((p) => {
       if (!p.images.length) return;
-      html += `<section class="ab project"><span class="label">${pi + 1}&nbsp; ${esc(p.title)}</span><div class="sheet">
+      html += `<section class="project">
         <header><div><h2>${esc(p.title)}</h2>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}</div>
-        <div>${p.text ? `<p class="text">${esc(p.text)}</p>` : ""}${p.facts ? `<dl class="facts">${p.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}</div></header>
+        <div>${p.text ? `<p class="text">${esc(p.text)}</p>` : ""}${p.facts ? `<dl class="facts">${p.facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : ""}</div></header>
         <div class="gallery${p.large ? " large" : ""}">${p.images
           .map((im) => `<figure style="--r:${ratio(im).toFixed(4)}"><button type="button" data-i="${k++}" aria-label="Open ${esc(im.caption)} full screen">${imgTag(im)}</button><figcaption>${esc(im.caption)}</figcaption></figure>`)
-          .join("")}</div></div></section>`;
+          .join("")}</div></section>`;
     });
 
     const vi = visible.indexOf(sec);
     const next = visible.length ? visible[(vi + 1) % visible.length] : null;
     if (next && next !== sec) {
-      html += `<a class="sheet next" href="${sectionUrl(next)}"><span>Next artboard</span><b>${esc(next.title)}</b></a>`;
+      html += `<a class="next" href="${sectionUrl(next)}"><span>Next</span><b>${esc(next.title)}</b></a>`;
     }
     $("#page").innerHTML = html;
   }
@@ -119,14 +117,13 @@
     const sec = S.sections.find((s) => s.slug === hash);
     $("#home").hidden = !!sec;
     $("#page").hidden = !sec;
-    renderRail(sec || null);
+    $("#sections").hidden = !sec;
     if (sec) {
       renderSection(sec);
       window.scrollTo(0, 0);
       return;
     }
     document.title = homeTitle;
-    $("#file-where").textContent = "@ 100% (RGB/Preview)";
     const target = hash && document.getElementById(hash);
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
@@ -173,10 +170,9 @@
     });
   }
 
+  printYardage();
   renderHome();
   setupViewer();
   route();
-  // the name's selection animation plays once, not each time Home is shown again
-  setTimeout(() => $("#home").classList.add("seen"), 2500);
   window.addEventListener("hashchange", route);
 })();
