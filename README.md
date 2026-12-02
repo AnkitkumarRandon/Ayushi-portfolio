@@ -17,7 +17,8 @@ Portfolio website. It is a plain static site (HTML, CSS and a little JavaScript)
    ```
 
    The two numbers are the image's width and height in pixels. The first text is the short caption, the second describes the image for screen readers.
-3. To show it on the home page card, add its path to the section's `cover` list.
+3. For pages that are mostly text (a design brief, research), add `large: true` to the project so they show big enough to read.
+4. To show it on the home page card, add its path to the section's `cover` list.
 
 A section with no images is hidden from the home page (Mockups, for now). It shows up as soon as it has work.
 

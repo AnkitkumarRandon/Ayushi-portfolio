@@ -100,7 +100,7 @@
       html += `<section class="ab project"><span class="label">${pi + 1}&nbsp; ${esc(p.title)}</span><div class="sheet">
         <header><div><h2>${esc(p.title)}</h2>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}</div>
         ${p.text ? `<p class="text">${esc(p.text)}</p>` : ""}</header>
-        <div class="gallery">${p.images
+        <div class="gallery${p.large ? " large" : ""}">${p.images
           .map((im) => `<figure style="--r:${ratio(im).toFixed(4)}"><button type="button" data-i="${k++}" aria-label="Open ${esc(im.caption)} full screen">${imgTag(im)}</button><figcaption>${esc(im.caption)}</figcaption></figure>`)
           .join("")}</div></div></section>`;
     });

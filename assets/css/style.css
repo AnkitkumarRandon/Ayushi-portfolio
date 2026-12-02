@@ -144,6 +144,7 @@ a { color: inherit; }
 
 /* justified rows: every image in a row shares one height */
 .gallery { --row: clamp(180px, 26vw, 360px); display: flex; flex-wrap: wrap; gap: .75rem; }
+.gallery.large { --row: clamp(320px, 52vw, 820px); }
 .gallery::after { content: ""; flex-grow: 1000000; }
 .gallery figure { margin: 0; flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--row)); min-width: 0; }
 .gallery button { all: unset; display: block; width: 100%; cursor: zoom-in; }
@@ -202,6 +203,7 @@ dialog.viewer::backdrop { background: rgba(38, 38, 42, .3); }
   .file b { overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
   .cover .sheet { min-height: 0; }
   .gallery { --row: 150px; gap: .5rem; }
+  .gallery.large figure { flex: 1 1 100%; }
   .viewer .stage { grid-template-columns: minmax(0, 1fr); }
   .viewer .nav { display: none; }
 }
