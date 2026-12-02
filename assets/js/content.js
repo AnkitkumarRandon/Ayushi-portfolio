@@ -1,93 +1,189 @@
 /*
-  All portfolio content lives here.
-  To add real work: put the image in assets/img/<category>/ and set `src`
-  on an item. Items without `src` show as a labelled placeholder.
+  Everything on the site comes from this file.
 
-  size: "wide" spans two columns, "tall" spans two rows, "" is a single cell.
+  To add work:
+    1. Put the image in assets/img/<section>/<project>/
+    2. Add a line to that project's `images` list:
+         img("folder/file.webp", width, height, "Short caption", "Longer description for screen readers")
+       Width and height are the image's size in pixels.
+    3. To show it on the home page card, add its path to the section's `cover` list.
+
+  A section with no images is hidden from the home page until work is added.
+  Empty fields in `designer` are hidden too, so fill them in as they're ready.
 */
-window.PORTFOLIO = {
-  designer: "Shivani Srivastava",
-  title: "Beyond the Sketch",
-  degree: "Bachelor's in Fashion Design",
+(function () {
+  const img = (src, w, h, caption, alt) => ({ src: "assets/img/" + src, w, h, caption, alt: alt || caption });
 
-  categories: [
-    {
-      slug: "portfolio-development",
-      title: "Portfolio development",
-      blurb: "Collections taken from first research to final look.",
-      items: [
-        { caption: "Collection 01, cover spread", size: "wide", project: true },
-        { caption: "Collection 02, cover spread", size: "", project: true },
-        { caption: "Collection 03, cover spread", size: "", project: true },
-      ],
+  const BRIDAL = "portfolio-development/anita-dongre-bridal/";
+  const PHULKARI = "photoshop/phulkari/";
+  const MOTIFS = "illustrator/motifs/";
+  const LOGO = "illustrator/agro-logo/";
+  const SERPENT = "jewellery/";
+
+  const bridalBoard = img(BRIDAL + "01-mood-board.webp", 853, 1280, "Bridal collection mood board",
+    "Mood board for a bridal collection for Anita Dongre: wedding events, embroidery reference, keywords and colour palette");
+  const serpentBoard = img(SERPENT + "serpent-0-mood-board.webp", 861, 1218, "Serpentine Elegance mood board",
+    "Serpentine Elegance mood board: snake references, inspiration sketches, a palette of emerald, onyx, gold, pearl and magenta, materials and design direction");
+
+  window.SITE = {
+    designer: {
+      name: "Ayushi Dixit",
+      role: "Fashion designer",
+      lede: "Prints, motifs, boards and jewellery, made in Photoshop and Illustrator, then fitted in CLO 3D.",
+      bio: "",          // two or three sentences about Ayushi
+      studied: "",      // e.g. "B.Des Fashion Design, College name"
+      basedIn: "",      // e.g. "Delhi, India"
+      tools: "Photoshop, Illustrator, CLO 3D",
+      openTo: "",       // e.g. "Design roles and internships"
+      email: "",
+      instagram: "",    // full profile URL
+      linkedin: "",     // full profile URL
+      behance: "",      // full profile URL
+      cv: "",           // e.g. "assets/ayushi-dixit-cv.pdf"
     },
-    {
-      slug: "clo-3d",
-      title: "CLO 3D",
-      blurb: "Garments built and fitted in 3D before a single sample is cut.",
-      items: [
-        { caption: "Avatar render, front", size: "tall" },
-        { caption: "Avatar render, back", size: "" },
-        { caption: "2D pattern layout", size: "" },
-        { caption: "Fabric drape test", size: "wide" },
-        { caption: "Turntable still", size: "" },
-      ],
-    },
-    {
-      slug: "mockups",
-      title: "Mockups",
-      blurb: "Prints and graphics placed on garments, bags and packaging.",
-      items: [
-        { caption: "Tee mockup, front print", size: "wide" },
-        { caption: "Tote bag mockup", size: "" },
-        { caption: "Hang tag and label", size: "" },
-        { caption: "Kurta placement print", size: "tall" },
-      ],
-    },
-    {
-      slug: "boards",
-      title: "Boards",
-      blurb: "Mood, colour, fabric and trend boards that set each collection's direction.",
-      items: [
-        { caption: "Mood board", size: "wide" },
-        { caption: "Colour board", size: "" },
-        { caption: "Fabric and trims board", size: "" },
-        { caption: "Trend board", size: "wide" },
-        { caption: "Client profile board", size: "" },
-      ],
-    },
-    {
-      slug: "motifs",
-      title: "Illustrator motifs",
-      blurb: "Vector motifs and repeat prints drawn in Adobe Illustrator.",
-      items: [
-        { caption: "Floral motif, single", size: "" },
-        { caption: "Half-drop repeat", size: "tall" },
-        { caption: "Border motif", size: "wide" },
-        { caption: "Colourways", size: "" },
-      ],
-    },
-    {
-      slug: "jewellery",
-      title: "Jewellery artwork",
-      blurb: "Jewellery pieces drawn and rendered in Illustrator.",
-      items: [
-        { caption: "Necklace render", size: "tall" },
-        { caption: "Earrings, front and side", size: "" },
-        { caption: "Ring set", size: "" },
-        { caption: "Collection line-up", size: "wide" },
-      ],
-    },
-    {
-      slug: "photoshop",
-      title: "Photoshop work",
-      blurb: "Rendering, retouching and digital illustration in Adobe Photoshop.",
-      items: [
-        { caption: "Rendered illustration", size: "tall" },
-        { caption: "Fabric rendering", size: "" },
-        { caption: "Editorial composite", size: "wide" },
-        { caption: "Before and after retouch", size: "" },
-      ],
-    },
-  ],
-};
+
+    sections: [
+      {
+        slug: "portfolio-development",
+        code: "Pf",
+        title: "Portfolio development",
+        summary: "Bridal collection for Anita Dongre",
+        intro: "Collections taken from the first mood board to finished looks.",
+        cover: [BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp", BRIDAL + "03-mehendi-look.webp", BRIDAL + "05-jacket-palazzo-look.webp"],
+        projects: [
+          {
+            title: "Bridal collection",
+            note: "Student brief for Anita Dongre, drawn in Adobe Illustrator",
+            text: "A collection for the wedding week. One mood board sets the mood (crystal, vintage embroidery, shimmer, royalty), then each look is drawn for an event, from the haldi to the mehendi.",
+            images: [
+              bridalBoard,
+              img(BRIDAL + "02-haldi-look.webp", 1332, 1598, "Haldi look", "Haldi look: red printed lehenga with paisley and chevron bands, saffron dupatta and potli bag"),
+              img(BRIDAL + "03-mehendi-look.webp", 1194, 1601, "Mehendi look", "Mehendi look: green lehenga with a patchwork bodice, petal-shaped hem panels and a printed dupatta"),
+              img(BRIDAL + "04-kurta-palazzo-look.webp", 918, 1429, "Kurta and palazzo", "Green kurta and palazzo with pink floral embroidery and a pink-to-green dupatta"),
+              img(BRIDAL + "05-jacket-palazzo-look.webp", 865, 1298, "Long jacket and palazzo", "Long grey-blue open jacket over palazzo, with floral print and pink borders"),
+            ],
+          },
+        ],
+      },
+      {
+        slug: "photoshop",
+        code: "Ps",
+        title: "Photoshop work",
+        summary: "Phulkari-inspired renders",
+        intro: "Garments rendered in Adobe Photoshop.",
+        cover: [PHULKARI + "01-pink-draped-dress.webp", PHULKARI + "02-ombre-ruffle-gown.webp", PHULKARI + "05-red-drape-sleeve-dress.webp"],
+        projects: [
+          {
+            title: "Phulkari",
+            note: "Rendered in Adobe Photoshop",
+            text: "Inspired by phulkari embroidery from Punjab. Its bright geometric flowers become prints, borders and belts on draped, ruffled and asymmetric silhouettes, most shown front and back.",
+            images: [
+              img(PHULKARI + "01-pink-draped-dress.webp", 984, 1525, "Pink draped dress", "Pink draped dress with phulkari-style motifs and a tasselled tie, front and back"),
+              img(PHULKARI + "02-ombre-ruffle-gown.webp", 900, 1418, "Ombré ruffle gown", "Purple-to-aqua ombré gown with a ruffle sleeve, phulkari motifs and an embroidered belt, front and back"),
+              img(PHULKARI + "03-lilac-ruffle-sleeve-dress.webp", 1248, 1599, "Lilac ruffle-sleeve dress", "Lilac dress with ruffled sleeves, phulkari diamond motifs and a patterned belt"),
+              img(PHULKARI + "04-pink-asymmetric-peplum.webp", 1333, 1649, "Asymmetric peplum top", "Pink asymmetric peplum top with phulkari print and mirror tassels, front and back"),
+              img(PHULKARI + "05-red-drape-sleeve-dress.webp", 1152, 1490, "Red drape-sleeve dress", "Red dress with long draped sleeves, phulkari stars and a tasselled tie, front and back"),
+            ],
+          },
+        ],
+      },
+      {
+        slug: "clo-3d",
+        code: "3D",
+        title: "CLO 3D",
+        summary: "Global Desi, two looks",
+        intro: "Garments built, fitted and draped on an avatar in CLO 3D.",
+        coverLayout: "stack",
+        cover: ["clo-3d/global-desi-look-1.webp", "clo-3d/global-desi-look-2.webp"],
+        projects: [
+          {
+            title: "Global Desi",
+            note: "Built in CLO 3D",
+            text: "Two looks on the theme of Global Desi, each shown from the front, both sides and the back.",
+            images: [
+              img("clo-3d/global-desi-look-1.webp", 1280, 429, "Look 1, front, sides and back", "Look 1: pink draped crop top with a long trailing drape and white flared trousers, front, side and back views"),
+              img("clo-3d/global-desi-look-2.webp", 1280, 429, "Look 2, front, sides and back", "Look 2: cobalt strapless bodice, white overskirt and long blue skirt with a back drape, front, side and back views"),
+            ],
+          },
+        ],
+      },
+      {
+        slug: "illustrator",
+        code: "Ai",
+        title: "Illustrator work",
+        summary: "Motifs and logo design",
+        intro: "Motifs and logos drawn in Adobe Illustrator.",
+        cover: [MOTIFS + "01-decorated-cow.webp", MOTIFS + "02-dancer-with-basket.webp", MOTIFS + "03-krishna-with-flute.webp", LOGO + "03-final-wordmark.webp"],
+        projects: [
+          {
+            title: "Motif orientation",
+            note: "Motifs drawn in Adobe Illustrator",
+            text: "Stencil-style motifs built from cut black shapes and dots: a decorated cow, a dancer carrying a basket, and Krishna with his flute.",
+            images: [
+              img(MOTIFS + "01-decorated-cow.webp", 774, 932, "Decorated cow", "Black stencil motif of a cow with a patterned cloth, beads and anklets"),
+              img(MOTIFS + "02-dancer-with-basket.webp", 789, 1210, "Dancer with a basket", "Black stencil motif of a woman in a pleated skirt carrying a basket and pointing"),
+              img(MOTIFS + "03-krishna-with-flute.webp", 1171, 1455, "Krishna with flute", "Black stencil motif of Krishna seated, playing the flute, with a halo"),
+              img(MOTIFS + "04-krishna-with-calf.webp", 1293, 1728, "Krishna with a calf", "Black mosaic-style motif of Krishna playing the flute beside a calf"),
+            ],
+          },
+          {
+            title: "Logo design",
+            note: "Monogram for an agro brand",
+            text: "A monogram logo with a leaf branch, from the first outlined draft to the final version with its wordmark.",
+            images: [
+              img(LOGO + "01-draft-outline.webp", 975, 1095, "Draft 1, outlined", "Logo draft 1: outlined letterforms with a leaf branch"),
+              img(LOGO + "02-draft-filled.webp", 975, 1095, "Draft 2, filled", "Logo draft 2: filled monogram in dark green and olive with a leaf branch"),
+              img(LOGO + "03-final-wordmark.webp", 975, 1095, "Final, with wordmark", "Final logo: green monogram with a leaf branch and the word AGRO"),
+            ],
+          },
+        ],
+      },
+      {
+        slug: "jewellery",
+        code: "Jw",
+        title: "Jewellery artwork",
+        summary: "Serpentine Elegance",
+        intro: "Jewellery designed and drawn in Adobe Illustrator.",
+        cover: [SERPENT + "serpent-0-mood-board.webp", SERPENT + "serpent-1-study.webp", SERPENT + "serpent-2-necklace.webp", SERPENT + "serpent-3-coil.webp"],
+        projects: [
+          {
+            title: "Serpentine Elegance",
+            note: "Fluid, powerful, eternal",
+            text: "Inspired by the grace and symbolism of the snake: fluid curves, coiling forms and gemstone accents. The palette is emerald green, black onyx, antique gold, pearl white and royal magenta.",
+            images: [
+              serpentBoard,
+              img(SERPENT + "serpent-1-study.webp", 759, 1600, "Serpent study", "Serpent study in navy and saffron"),
+              img(SERPENT + "serpent-2-necklace.webp", 1127, 1600, "Serpent necklace", "Serpent necklace with strands of green stones"),
+              img(SERPENT + "serpent-3-coil.webp", 1137, 1600, "Coiled serpent", "Coiled serpent with patterned scales around a magenta stone"),
+            ],
+          },
+        ],
+      },
+      {
+        slug: "mockups",
+        code: "Mk",
+        title: "Mockups",
+        summary: "Print placement",
+        intro: "Prints and graphics placed on garments, bags and packaging.",
+        cover: [],
+        projects: [],
+      },
+      {
+        slug: "boards",
+        code: "Bd",
+        title: "Boards",
+        summary: "Mood, colour and materials",
+        intro: "Boards that set each collection's direction: mood, colour, materials and keywords.",
+        cover: [BRIDAL + "01-mood-board.webp", SERPENT + "serpent-0-mood-board.webp"],
+        projects: [
+          {
+            title: "Mood boards",
+            note: "From the collections on this site",
+            text: "The board behind the Anita Dongre bridal collection, and the one behind Serpentine Elegance.",
+            images: [bridalBoard, serpentBoard],
+          },
+        ],
+      },
+    ],
+  };
+})();

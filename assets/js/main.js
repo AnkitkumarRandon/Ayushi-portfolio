@@ -1,86 +1,180 @@
 (function () {
-  const P = window.PORTFOLIO;
+  const S = window.SITE;
+  const D = S.designer;
   const $ = (s, el = document) => el.querySelector(s);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ratio = (im) => im.w / im.h;
 
-  const media = (item) =>
-    item.src
-      ? `<img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy">`
-      : `<div class="ph"><span>${esc(item.caption)}</span></div>`;
+  const allImages = (sec) => sec.projects.flatMap((p) => p.images);
+  const visible = S.sections.filter((s) => allImages(s).length > 0);
+  const bySrc = new Map();
+  S.sections.forEach((s) => allImages(s).forEach((im) => bySrc.set(im.src, im)));
+  const sectionUrl = (s) => `work.html?c=${encodeURIComponent(s.slug)}`;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-  /* ---------- home: work index with hover preview ---------- */
-  const index = $("#work-index");
-  if (index) {
-    index.innerHTML = P.categories
-      .map(
-        (c) => `<li><a href="category.html?c=${c.slug}" data-slug="${c.slug}">
-          <span class="t">${esc(c.title)}</span>
-          <span class="b">${esc(c.blurb)}</span>
-          <span class="n">${c.items.length} pieces</span>
-        </a></li>`
-      )
+  /* ---------- rail: one button per section ---------- */
+  function renderRail(current) {
+    const rail = $("#rail");
+    if (!rail) return;
+    rail.innerHTML = visible
+      .map((s) => `<a href="${sectionUrl(s)}"${s === current ? ' aria-current="page"' : ""}>${esc(s.code)}<span class="tip">${esc(s.title)}</span></a>`)
       .join("");
-
-    const peek = document.createElement("div");
-    peek.className = "peek";
-    peek.setAttribute("aria-hidden", "true");
-    document.body.appendChild(peek);
-
-    index.addEventListener("pointerover", (e) => {
-      const a = e.target.closest("a[data-slug]");
-      if (!a) return;
-      const cat = P.categories.find((c) => c.slug === a.dataset.slug);
-      peek.innerHTML = media(cat.items[0]);
-      peek.classList.add("on");
-    });
-    index.addEventListener("pointermove", (e) => {
-      peek.style.left = e.clientX + 140 + "px";
-      peek.style.top = e.clientY + "px";
-    });
-    index.addEventListener("pointerleave", () => peek.classList.remove("on"));
   }
 
-  /* ---------- category page ---------- */
-  const gallery = $("#gallery");
-  if (gallery) {
-    const slug = new URLSearchParams(location.search).get("c") || P.categories[0].slug;
-    const cat = P.categories.find((c) => c.slug === slug) || P.categories[0];
-    document.title = `${cat.title}, ${P.title}`;
-    $("#cat-title").textContent = cat.title;
-    $("#cat-blurb").textContent = cat.blurb;
+  const imgTag = (im, extra = "") =>
+    `<img src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"${extra}>`;
 
-    gallery.innerHTML = cat.items
-      .map(
-        (item, i) => `<figure class="item ${item.size || ""}">
-          ${
-            item.project
-              ? `<a href="project.html" style="flex:1;display:block;min-height:0">${media(item)}</a>`
-              : `<button type="button" data-i="${i}" aria-label="Open ${esc(item.caption)}">${media(item)}</button>`
-          }
-          <figcaption>${esc(item.caption)}</figcaption>
-        </figure>`
-      )
+  /* ---------- home ---------- */
+  function renderHome() {
+    renderRail(null);
+
+    // properties panel: only the fields that are filled in
+    const rows = [["Role", D.role], ["Studied", D.studied], ["Based in", D.basedIn], ["Tools", D.tools], ["Open to", D.openTo]]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
+      .join("");
+    $("#about").innerHTML =
+      `<h2>About</h2>` +
+      (D.bio ? `<p class="bio">${esc(D.bio)}</p>` : "") +
+      `<dl>${rows}</dl>` +
+      (D.cv ? `<a class="act" href="${esc(D.cv)}" download>Download CV (PDF)</a>` : "");
+
+    // section artboards; a half-width board left alone in its row spans the full width
+    const sizes = visible.map((s) => (s.coverLayout === "stack" ? "f" : "h"));
+    let run = 0;
+    sizes.forEach((sz, i) => {
+      if (sz === "h") run++;
+      const runEnds = sz === "h" && (i === sizes.length - 1 || sizes[i + 1] === "f");
+      if (runEnds && run % 2 === 1) sizes[i] = "f";
+      if (sz === "f" || runEnds) run = 0;
+    });
+
+    $("#grid").innerHTML = visible
+      .map((s, i) => {
+        const imgs = s.cover.map((src) => bySrc.get("assets/img/" + src)).filter(Boolean);
+        let art;
+        if (s.coverLayout === "stack") {
+          art = `<div class="art stack">${imgs.map((im) => imgTag(im)).join("")}</div>`;
+        } else {
+          const sum = imgs.reduce((a, im) => a + ratio(im), 0);
+          const maxH = sizes[i] === "f" ? 380 : 330;
+          const h = `min(${maxH}px, calc((100cqw - ${(imgs.length - 1) * 0.75}rem) / ${sum.toFixed(3)}))`;
+          art = `<div class="art">${imgs.map((im) => imgTag(im, ` style="height:${h}"`)).join("")}</div>`;
+        }
+        const count = allImages(s).length;
+        return `<div class="ab ${sizes[i]}"><span class="label">${i + 2}&nbsp; ${esc(s.title)}</span>
+          <a class="sheet card" href="${sectionUrl(s)}">${art}<h3>${esc(s.title)}</h3>
+          <div class="meta"><span>${esc(s.summary)}</span><span>${plural(count, "image")}</span></div></a></div>`;
+      })
       .join("");
 
-    $("#other").innerHTML = P.categories
-      .filter((c) => c !== cat)
-      .map((c) => `<a href="category.html?c=${c.slug}">${esc(c.title)}</a>`)
-      .join("");
+    $("#contact-label").innerHTML = `${visible.length + 2}&nbsp; Contact`;
+    renderContact();
+  }
 
-    const box = $("#lightbox");
-    gallery.addEventListener("click", (e) => {
+  function renderContact() {
+    const links = [["Instagram", D.instagram], ["LinkedIn", D.linkedin], ["Behance", D.behance]].filter(([, v]) => v);
+    $("#contact-main").innerHTML =
+      `<h2>Let's work together</h2>` +
+      (D.email
+        ? `<a class="mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>`
+        : `<p class="soon">Email and social links are on their way.</p>`);
+    $("#contact-side").innerHTML =
+      (links.length ? `<ul>${links.map(([k, v]) => `<li><a href="${esc(v)}" rel="noopener" target="_blank"><span>${k}</span><span>Open profile</span></a></li>`).join("")}</ul>` : "") +
+      `<small>© ${new Date().getFullYear()} ${esc(D.name)}</small>`;
+  }
+
+  /* ---------- section page ---------- */
+  function renderSection() {
+    const slug = new URLSearchParams(location.search).get("c");
+    const sec = S.sections.find((s) => s.slug === slug);
+    const main = $("#page");
+    renderRail(sec);
+
+    if (!sec) {
+      document.title = `Page not found, ${D.name}`;
+      main.innerHTML = `<section class="ab page-head"><span class="label">Not found</span><div class="sheet">
+        <h1>No artboard here</h1><p>This link doesn't match any section of the portfolio.</p></div></section>
+        <a class="sheet next" href="index.html#work"><span>Go to</span><b>All artboards</b></a>`;
+      return;
+    }
+
+    document.title = `${sec.title}, ${D.name}`;
+    $("#file-where").textContent = `/ ${sec.title}`;
+    const images = allImages(sec);
+
+    let html = `<section class="ab page-head"><span class="label">${esc(sec.code)}&nbsp; ${esc(sec.title)}</span><div class="sheet">
+      <a class="crumb" href="index.html#work">All artboards</a>
+      <h1>${esc(sec.title)}</h1><p>${esc(sec.intro)}</p></div></section>`;
+
+    if (!images.length) {
+      html += `<section class="ab empty"><span class="label">Coming soon</span><div class="sheet">
+        <p>Work for this section is being prepared. The other artboards are ready to look through.</p></div></section>`;
+    }
+
+    let k = 0;
+    sec.projects.forEach((p, pi) => {
+      if (!p.images.length) return;
+      html += `<section class="ab project"><span class="label">${pi + 1}&nbsp; ${esc(p.title)}</span><div class="sheet">
+        <header><div><h2>${esc(p.title)}</h2>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}</div>
+        ${p.text ? `<p class="text">${esc(p.text)}</p>` : ""}</header>
+        <div class="gallery">${p.images
+          .map((im) => `<figure style="--r:${ratio(im).toFixed(4)}"><button type="button" data-i="${k++}" aria-label="Open ${esc(im.caption)} full screen">${imgTag(im)}</button><figcaption>${esc(im.caption)}</figcaption></figure>`)
+          .join("")}</div></div></section>`;
+    });
+
+    const vi = visible.indexOf(sec);
+    const next = visible.length ? visible[(vi + 1) % visible.length] : null;
+    if (next && next !== sec) {
+      html += `<a class="sheet next" href="${sectionUrl(next)}"><span>Next artboard</span><b>${esc(next.title)}</b></a>`;
+    }
+    main.innerHTML = html;
+    setupViewer(images);
+  }
+
+  /* ---------- full-screen viewer ---------- */
+  function setupViewer(images) {
+    const dlg = $("#viewer");
+    if (!dlg || !images.length) return;
+    const imgEl = $("img", dlg);
+    let i = 0;
+
+    const show = (n) => {
+      i = (n + images.length) % images.length;
+      const im = images[i];
+      imgEl.src = im.src;
+      imgEl.alt = im.alt;
+      imgEl.width = im.w;
+      imgEl.height = im.h;
+      $(".cap b", dlg).textContent = im.caption;
+      $(".cap span", dlg).textContent = `${i + 1} of ${images.length}`;
+      [1, -1].forEach((d) => { const pre = new Image(); pre.src = images[(i + d + images.length) % images.length].src; });
+    };
+
+    $("#page").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-i]");
       if (!b) return;
-      const item = cat.items[+b.dataset.i];
-      $("#lb-media").innerHTML = media(item);
-      $("#lb-cap").textContent = item.caption;
-      box.showModal();
+      show(+b.dataset.i);
+      dlg.showModal();
     });
-    box.addEventListener("click", (e) => {
-      if (e.target === box || e.target.closest(".close")) box.close();
+    $(".prev", dlg).addEventListener("click", () => show(i - 1));
+    $(".next-img", dlg).addEventListener("click", () => show(i + 1));
+    $(".close", dlg).addEventListener("click", () => dlg.close());
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowRight") show(i + 1);
+    });
+    // swipe on touch screens
+    let x0 = null;
+    dlg.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    dlg.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && e.pointerType !== "mouse") show(dx < 0 ? i + 1 : i - 1);
     });
   }
 
-  const yr = $("#year");
-  if (yr) yr.textContent = new Date().getFullYear();
+  if ($("#grid")) renderHome();
+  if ($("#page")) renderSection();
 })();
