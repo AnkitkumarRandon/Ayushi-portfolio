@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushi Dixit, fashion designer — Concept C: Artboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Concept C: the working file. Grey pasteboard, white artboards, rani pink selection. */
+:root {
+  --board: #d9d9d6;
+  --paper: #ffffff;
+  --ink: #26262a;
+  --muted: #6d6d73;
+  --chrome: #f3f3f1;
+  --line: #c4c4c0;
+  --rani: #d4246e;
+
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; background: var(--board); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.55; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--rani); outline-offset: 3px; }
+
+/* application chrome */
+.bar {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--chrome); border-bottom: 1px solid var(--line); padding: .55rem 1rem; font-size: .875rem;
+}
+.file { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.file b { font-weight: 600; }
+.file span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar nav { display: flex; gap: .25rem; }
+.bar nav a { text-decoration: none; padding: .3rem .75rem; border-radius: 4px; }
+.bar nav a:hover { background: #e4e4e1; }
+.bar nav a[aria-current] { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+
+.app { display: grid; grid-template-columns: 64px 1fr; }
+.rail {
+  position: sticky; top: 41px; align-self: start; height: calc(100vh - 41px);
+  background: var(--chrome); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1rem 0;
+}
+.rail a {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 6px; text-decoration: none;
+  font-weight: 600; font-size: .85rem; border: 1px solid var(--line); background: var(--paper); position: relative;
+}
+.rail a:hover, .rail a:focus-visible { border-color: var(--rani); color: var(--rani); }
+.rail a .tip {
+  position: absolute; left: 50px; white-space: nowrap; background: var(--ink); color: var(--paper);
+  font-weight: 400; padding: .2rem .55rem; border-radius: 4px; font-size: .8rem; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.rail a:hover .tip, .rail a:focus-visible .tip { opacity: 1; }
+
+.canvas { padding: clamp(1.5rem, 4vw, 3.5rem); min-width: 0; }
+
+/* artboards */
+.ab { position: relative; }
+.ab > .label { display: block; font-size: .8rem; color: var(--muted); margin: 0 0 .4rem; }
+.ab .sheet { background: var(--paper); box-shadow: 0 1px 0 rgba(0,0,0,.08); position: relative; }
+
+/* hero: the name, selected */
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.cover .sheet { padding: clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 5rem); min-height: clamp(420px, 62vh, 620px); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+.sel { position: relative; display: inline-block; align-self: flex-start; padding: .1em .15em 0; }
+.sel h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(4rem, 12.5vw, 11.5rem); line-height: .85; letter-spacing: -.02em; }
+.sel::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--rani); }
+.sel i { position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1px solid var(--rani); }
+.sel i:nth-of-type(1) { left: -5px; top: -5px; } .sel i:nth-of-type(2) { left: calc(50% - 5px); top: -5px; } .sel i:nth-of-type(3) { right: -5px; top: -5px; }
+.sel i:nth-of-type(4) { left: -5px; top: calc(50% - 5px); } .sel i:nth-of-type(5) { right: -5px; top: calc(50% - 5px); }
+.sel i:nth-of-type(6) { left: -5px; bottom: -5px; } .sel i:nth-of-type(7) { left: calc(50% - 5px); bottom: -5px; } .sel i:nth-of-type(8) { right: -5px; bottom: -5px; }
+.sel .dim { position: absolute; left: 50%; bottom: -2.1rem; transform: translateX(-50%); background: var(--rani); color: #fff; font-size: .75rem; padding: .1rem .45rem; border-radius: 3px; white-space: nowrap; }
+.cover .lede { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.15; margin: 0; max-width: 24ch; }
+.cover .lede em { font-style: italic; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sel::before, .sel i, .sel .dim { opacity: 0; animation: select .01s 1.1s forwards; }
+  .sel h1 { clip-path: inset(0 100% 0 0); animation: type 1s .1s steps(12) forwards; }
+}
+@keyframes select { to { opacity: 1; } }
+@keyframes type { to { clip-path: inset(0 0 0 0); } }
+
+/* properties panel = the about facts */
+.panel { background: var(--chrome); border: 1px solid var(--line); border-radius: 6px; font-size: .9rem; position: sticky; top: 70px; }
+.panel h2 { margin: 0; font-size: .85rem; font-weight: 600; padding: .6rem .9rem; border-bottom: 1px solid var(--line); }
+.panel dl { margin: 0; padding: .75rem .9rem; display: grid; grid-template-columns: 5.5rem 1fr; gap: .55rem .75rem; }
+.panel dt { color: var(--muted); }
+.panel dd { margin: 0; }
+.panel .sw { display: flex; gap: .35rem; }
+.panel .sw span { width: 18px; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.panel .act { display: block; margin: .25rem .9rem .9rem; text-align: center; background: var(--ink); color: var(--paper); padding: .6rem; border-radius: 4px; text-decoration: none; font-weight: 500; }
+.panel .act:hover { background: var(--rani); }
+
+/* work artboards */
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+.sh h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; margin: 0; }
+.sh p { margin: 0; color: var(--muted); max-width: 44ch; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem); }
+.grid .ab { grid-column: span 2; }
+.grid .ab.w { grid-column: span 4; }
+.grid .ab.h { grid-column: span 3; }
+.grid a.sheet { display: flex; flex-direction: column; text-decoration: none; height: calc(100% - 1.6rem); min-height: 320px; padding: 1.25rem; outline: 1px solid transparent; transition: outline-color .12s; }
+.grid a.sheet:hover, .grid a.sheet:focus-visible { outline: 1px solid var(--rani); outline-offset: 0; }
+.grid .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 1rem 0; }
+.grid .art svg { width: 46%; max-width: 180px; height: auto; aspect-ratio: 4 / 5; }
+.grid .ab.w .art svg { width: 24%; }
+.grid h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; }
+.grid .meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin-top: .35rem; }
+.tint-a { background: #f6eef2; } .tint-b { background: #eef1f4; } .tint-c { background: #f3f1ea; }
+
+/* contact artboard */
+.end { margin-top: clamp(3rem, 6vw, 5rem); }
+.end .sheet { padding: clamp(2rem, 6vw, 4.5rem); display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: end; }
+.end h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6.5vw, 5.5rem); line-height: .95; margin: 0 0 1.25rem; }
+.end a.mail { font-size: clamp(1.15rem, 2vw, 1.5rem); text-decoration-color: var(--rani); text-underline-offset: 6px; overflow-wrap: anywhere; }
+.end ul { list-style: none; margin: 0; padding: 0; }
+.end li { border-top: 1px solid var(--line); }
+.end li a { display: flex; justify-content: space-between; padding: .7rem 0; text-decoration: none; }
+.end li a:hover { color: var(--rani); }
+.end small { display: block; margin-top: 2rem; color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .cover { grid-template-columns: 1fr; }
+  .panel { position: static; max-width: 520px; }
+  .grid .ab, .grid .ab.h { grid-column: span 3; }
+  .grid .ab.w { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .app { grid-template-columns: 1fr; }
+  .rail { position: sticky; top: 41px; z-index: 9; height: auto; flex-direction: row; justify-content: flex-start; overflow-x: auto; padding: .5rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail a .tip { display: none; }
+  .file span { display: none; }
+  .file b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+  .cover .sheet { min-height: 0; }
+  .grid .ab, .grid .ab.h, .grid .ab.w { grid-column: 1 / -1; }
+  .grid .ab.w .art svg { width: 30%; }
+  .end .sheet { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="file"><b>ayushi-dixit-portfolio.ai</b><span>@ 100% (RGB/Preview)</span></div>
+  <nav aria-label="Main"><a href="#" aria-current="page">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="app">
+  <nav class="rail" aria-label="Jump to work">
+    <a href="#pf">Pf<span class="tip">Portfolio development</span></a>
+    <a href="#ps">Ps<span class="tip">Photoshop work</span></a>
+    <a href="#ai">Ai<span class="tip">Illustrator motifs</span></a>
+    <a href="#jw">Jw<span class="tip">Jewellery artwork</span></a>
+    <a href="#mk">Mk<span class="tip">Mockups</span></a>
+    <a href="#bd">Bd<span class="tip">Boards</span></a>
+    <a href="#c3">3D<span class="tip">CLO 3D</span></a>
+  </nav>
+
+  <main class="canvas">
+    <section class="cover">
+      <div class="ab">
+        <span class="label">1 &nbsp;Cover</span>
+        <div class="sheet">
+          <div class="sel"><h1>Ayushi Dixit</h1><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="dim" aria-hidden="true">Fashion designer</span></div>
+          <p class="lede">Prints, motifs, boards and jewellery, made in Photoshop and Illustrator, then <em>fitted in CLO 3D.</em></p>
+        </div>
+      </div>
+      <aside class="panel" id="about" aria-label="About">
+        <h2>Properties</h2>
+        <dl>
+          <dt>Role</dt><dd>Fashion designer</dd>
+          <dt>Studied</dt><dd>Course, college (placeholder)</dd>
+          <dt>Based in</dt><dd>City, India</dd>
+          <dt>Tools</dt><dd>Photoshop, Illustrator, CLO 3D</dd>
+          <dt>Open to</dt><dd>Design roles and internships</dd>
+          <dt>Palette</dt><dd class="sw"><span style="background:#d4246e"></span><span style="background:#1f2a63"></span><span style="background:#dca132"></span><span style="background:#2c5a47"></span></dd>
+        </dl>
+        <a class="act" href="#">Download CV (PDF)</a>
+      </aside>
+    </section>
+
+    <section>
+      <div class="sh"><h2>Artboards</h2><p>Every body of work sits on its own board. Open one to see the full set.</p></div>
+      <div class="grid">
+        <div class="ab w" id="pf"><span class="label">2 &nbsp;Portfolio development</span>
+          <a class="sheet tint-a" href="#"><div class="art"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:34%"><use href="art.svg#board"/></svg><svg><use href="art.svg#dress"/></svg><svg><use href="art.svg#avatar"/></svg></div><h3>Portfolio development</h3><div class="meta"><span>Board to final look</span><span>3 collections</span></div></a>
+        </div>
+        <div class="ab" id="ps"><span class="label">3 &nbsp;Photoshop work</span>
+          <a class="sheet" href="#"><div class="art"><svg><use href="art.svg#dress"/></svg></div><h3>Photoshop work</h3><div class="meta"><span>Rendering, retouch</span><span>4</span></div></a>
+        </div>
+        <div class="ab h" id="ai"><span class="label">4 &nbsp;Illustrator motifs</span>
+          <a class="sheet tint-c" href="#"><div class="art" style="color:var(--rani)"><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:24%"><use href="art.svg#buti"/></svg><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:18%;color:var(--ink)"><use href="art.svg#phool"/></svg><svg viewBox="0 0 100 100" style="aspect-ratio:1;width:24%;rotate:180deg"><use href="art.svg#buti"/></svg></div><h3>Illustrator motifs</h3><div class="meta"><span>Motifs, repeats, colourways</span><span>6</span></div></a>
+        </div>
+        <div class="ab h" id="jw"><span class="label">5 &nbsp;Jewellery artwork</span>
+          <a class="sheet" href="#"><div class="art"><svg><use href="art.svg#necklace"/></svg><svg><use href="art.svg#jhumka"/></svg></div><h3>Jewellery artwork</h3><div class="meta"><span>Drawn in Illustrator</span><span>4</span></div></a>
+        </div>
+        <div class="ab" id="mk"><span class="label">6 &nbsp;Mockups</span>
+          <a class="sheet tint-b" href="#"><div class="art"><svg><use href="art.svg#tee"/></svg></div><h3>Mockups</h3><div class="meta"><span>Print placement</span><span>4</span></div></a>
+        </div>
+        <div class="ab" id="bd"><span class="label">7 &nbsp;Boards</span>
+          <a class="sheet" href="#"><div class="art"><svg viewBox="0 0 250 200" style="aspect-ratio:5/4;width:72%"><use href="art.svg#board"/></svg></div><h3>Boards</h3><div class="meta"><span>Mood, colour, fabric</span><span>5</span></div></a>
+        </div>
+        <div class="ab" id="c3"><span class="label">8 &nbsp;CLO 3D</span>
+          <a class="sheet tint-a" href="#"><div class="art"><svg><use href="art.svg#avatar"/></svg></div><h3>CLO 3D</h3><div class="meta"><span>Fit and drape</span><span>5</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab end" id="contact">
+      <span class="label">9 &nbsp;Contact</span>
+      <div class="sheet">
+        <div>
+          <h2>Let's work together</h2>
+          <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+        <div>
+          <ul>
+            <li><a href="#"><span>Instagram</span><span>@handle</span></a></li>
+            <li><a href="#"><span>LinkedIn</span><span>Profile</span></a></li>
+            <li><a href="#"><span>Behance</span><span>Projects</span></a></li>
+          </ul>
+          <small>© Ayushi Dixit</small>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
