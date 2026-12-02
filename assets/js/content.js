@@ -23,6 +23,7 @@
 
   const bridalBoard = img(BRIDAL + "01-mood-board.webp", 853, 1280, "Bridal collection mood board",
     "Mood board for a bridal collection for Anita Dongre: wedding events, embroidery reference, keywords and colour palette");
+  const shoreBoard = img(SHORE + "05-mood-board.webp", 864, 1152, "Mood board: Echoes of Sorrow", "Mood board titled Echoes of Sorrow, a concept study on coastal melancholy: a flowing blue tulle gown on a rocky shore, beaded bodice detail, waves, fabric swatches, sea glass, shells, a fashion illustration and a palette from sky blue and sea-glass teal to deep ocean azure, periwinkle, sea-foam mist and pearl white");
   const serpentBoard = img(SERPENT + "serpent-0-mood-board.webp", 861, 1218, "Serpentine Elegance mood board",
     "Serpentine Elegance mood board: snake references, inspiration sketches, a palette of emerald, onyx, gold, pearl and magenta, materials and design direction");
 
@@ -50,11 +51,11 @@
         title: "Portfolio development",
         summary: "Echoes of the Shore, bridal collection",
         intro: "Collections taken from the first mood board to finished looks.",
-        cover: [SHORE + "03-design-brief.webp", BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp", BRIDAL + "03-mehendi-look.webp"],
+        cover: [SHORE + "05-mood-board.webp", SHORE + "03-design-brief.webp", BRIDAL + "01-mood-board.webp", BRIDAL + "02-haldi-look.webp"],
         projects: [
           {
             title: "Echoes of the Shore",
-            note: "Assignment 3: design brief, research and market research",
+            note: "Assignment 3: design brief, research, market research and mood board",
             large: true,   // text pages: show them big enough to read
             text: "Inspired by the connection between ocean waves and the shore: calmness, rhythm and transformation. Waves, sea foam, sand textures, seashells and coral become flowing silhouettes with soft drapes and layering, set against structured elements that stand for the sand. Asymmetry keeps it organic.",
             facts: [
@@ -70,6 +71,7 @@
               img(SHORE + "01-design-brief.webp", 720, 1280, "Research: theme, inspiration, palette, silhouette", "Research page 1 for Echoes of the Shore: theme overview, inspiration and design direction, colour palette and silhouette direction"),
               img(SHORE + "02-design-brief.webp", 720, 1280, "Research: fabrics, techniques, trims, aesthetic", "Research page 2 for Echoes of the Shore: fabric and material, surface techniques, trims and embellishments, and overall aesthetic"),
               img(SHORE + "04-market-research.webp", 1131, 1600, "Market research", "Market research for Echoes of the Shore: avant-garde fashion in India, designers like Gaurav Gupta, and a target market of celebrities, stylists, influencers and niche buyers"),
+              shoreBoard,
             ],
           },
           {
@@ -195,13 +197,13 @@
         title: "Boards",
         summary: "Mood, colour and materials",
         intro: "Boards that set each collection's direction: mood, colour, materials and keywords.",
-        cover: [BRIDAL + "01-mood-board.webp", SERPENT + "serpent-0-mood-board.webp"],
+        cover: [SHORE + "05-mood-board.webp", BRIDAL + "01-mood-board.webp", SERPENT + "serpent-0-mood-board.webp"],
         projects: [
           {
             title: "Mood boards",
             note: "From the collections on this site",
-            text: "The board behind the Anita Dongre bridal collection, and the one behind Serpentine Elegance.",
-            images: [bridalBoard, serpentBoard],
+            text: "The boards behind Echoes of the Shore, the Anita Dongre bridal collection and Serpentine Elegance.",
+            images: [shoreBoard, bridalBoard, serpentBoard],
           },
         ],
       },
